@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "configVersion": 2,
   "ads": {
-    "enabled": false,
+    "enabled": true,
     "banner": true,
     "interstitial": true,
     "appOpen": true,
     "rewarded": true,
     "native": true,
-    "interstitialEvery": 15,
-    "appOpenEvery": 15,
-    "rewardedEvery": 10
+    "interstitialEvery": 1,
+    "appOpenEvery": 1,
+    "rewardedEvery": 1
   },
   "appName": "TEACHER'S LESSON PLAN",
   "shareSubject": "I recommend you this app",
