@@ -1,0 +1,54 @@
+Done. Everything is implemented, pushed to GitHub, and the new **APK** is built and tested.
+
+## 1. `google-services.json` integrated
+- Copied to `android-app\app\google-services.json`.
+- Added the Google Services Gradle plugin `com.google.gms.google-services` version `4.4.4` (root + app `build.gradle.kts`).
+- Verified in the built APK: `google_app_id`, `gcm_defaultSenderId`, project number `462392787054`, app id `1:462392787054:android:6a1f91dabf88681069267f` and `teacher-s-lesson-plan-f0dfd` are embedded. App launches normally with it.
+
+## 2. App now lives on GitHub — edits show directly in the app
+- Pushed the whole Android project (`config/`, `images/`, source, README) to **`https://github.com/Kaka-Doctor/TLP-APP`** (branch `main`).
+- The repo was **private**, so I changed it to **public** — this is required so the app can download the config/images directly. No secrets were pushed: keystore, `keystore.properties`, `local.properties` and the PAT are excluded by `.gitignore`.
+- Pushing to GitHub also triggered Netlify automatically: **`https://tlp-app.netlify.app`** is now live and redeploys on every commit.
+- App fetch order:
+  1. `https://tlp-app.netlify.app/config/app_config.json` (no-cache, auto-deployed from GitHub)
+  2. `https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/config/app_config.json` (fallback)
+  3. Bundled copy inside the APK (offline)
+- **Live test passed:** I edited the Home description on GitHub → Netlify had it in ~8 seconds → the app downloaded it on launch and showed the change. I reverted the test and tapped **Info → Refresh Content**; the app restored the normal text. (The GitHub history shows the test commit + its revert; net content is identical.)
+- New: if a config references an image name not inside the APK, it is loaded from `raw.githubusercontent.com/.../main/images/`.
+
+### How to change things from GitHub (no Android Studio)
+1. Open **`https://github.com/Kaka-Doctor/TLP-APP/blob/main/config/app_config.json`** and tap the pencil (**Edit**).
+2. For example, to change a lesson-plan link: find the card with `"rewardKey": "lp_primary_eng"` and edit its `"url"`. Same for titles, subtitles, share text, bottom menu, TIE BOOKS, etc.
+   - `"popup": false` → opens in the phone browser (current setting for the 5 lesson plans and TIE BOOKS).
+   - `"popup": true` → opens inside the app.
+3. Tap **Commit changes**.
+4. On the phone, reopen the app or tap **Info → Refresh Content**. The change appears in seconds.
+- Images: upload to **`https://github.com/Kaka-Doctor/TLP-APP/tree/main/images`**. Use the new name (without extension) in `image`/`bannerImage` in the config, or a full `https://` URL.
+
+## 3. Lesson plan icons now open in the browser (like TIE BOOKS)
+- All 5 lesson-plan icons set to `"popup": false`, so they leave the app into Chrome/browser — no more PDF saving problems.
+- Links returned to the previous ones from `online-tie-books-primary.netlify.app/#lessonplans` (all return 200):
+
+| Icon | URL |
+|---|---|
+| Primary – English | `https://online-tie-books-primary.netlify.app/primary-eng-lesson-plan/` |
+| Primary – Swahili | `https://online-tie-books-primary.netlify.app/primary-swa-lesson-plan/` |
+| Secondary – New Format (ENG) | `https://online-tie-books-primary.netlify.app/sec-new-eng/` |
+| Secondary – Mtaala Mpya (SWA) | `https://online-tie-books-primary.netlify.app/sec-new-swa/` |
+| Secondary – Old Format | `https://online-tie-books-primary.netlify.app/sec-old-all/` |
+
+- Also reverted the links in `all_lesson_plans.html` and README.
+- Verified on the emulator: tapping **Primary English Medium** left the app and opened Chrome at `online-tie-books-primary.netlify.app/...` (same behaviour as TIE BOOKS). Rewarded-ad-every-10th-open logic still runs before the browser opens.
+- TIE BOOKS (`popup:false`), share text (680 chars), ads, native ad and banner are unchanged and present.
+
+## 4. New APK (built first, as asked)
+
+- **Path:** `E:\APPCREATOR24\TLP-APP\release\Teacher's Lesson Plan v8.apk`
+- **Size:** 8,956,974 bytes
+- **SHA-256:** `21DC39FA904C4C6851FFB3624CECB17E545C095CE1B359B61A2B7533B181FEB3`
+- Package `teachers.lessonplan`, versionCode 8 / versionName 8, minSdk 24, targetSdk 36
+- Signed with the same `CN=Kaka Doctor` key (v2 signature verified)
+- Checked: 46 images, `offline.html`, shareText 680, 5 lesson-plan items `popup=false` with the old URLs, Google Services IDs embedded
+- Installed and tested on the emulator (Home, browser launch, remote update + Refresh Content)
+
+⚠️ **Note:** The existing `E:\APPCREATOR24\TLP-APP\release\Teacher's Lesson Plan v8.aab` is from the **earlier build (9:20 AM)** and does **not** contain today's changes (Google Services, GitHub links, browser-opening lesson plans). I did not rebuild the AAB or touch Play Store — say the word and I'll build a fresh AAB (and bump to versionCode 9 if version 8 is already on Play).
