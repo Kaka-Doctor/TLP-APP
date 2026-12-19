@@ -40,7 +40,7 @@
           "subtitle": "English Medium",
           "image": "opt_17955213",
           "action": "url",
-          "url": "google.com",
+          "url": "https://online-tie-books-primary.netlify.app/primary-eng-lesson-plan/",
           "rewardKey": "lp_primary_eng",
           "popup": false
         },
