@@ -3,6 +3,7 @@ package teachers.lessonplan.data
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import org.json.JSONObject
 import teachers.lessonplan.BuildConfig
 import teachers.lessonplan.ads.AdsManager
@@ -112,7 +113,7 @@ object ConfigRepository {
         Thread {
             var result = RESULT_ERROR
             var delivered = false
-            val sources = listOf(BuildConfig.CONFIG_URL, BuildConfig.CONFIG_URL_NETLIFY)
+            val sources = listOf(BuildConfig.CONFIG_URL, BuildConfig.CONFIG_URL_GITHUB)
             for (source in sources) {
                 var connection: HttpURLConnection? = null
                 try {
@@ -144,18 +145,20 @@ object ConfigRepository {
                                 cached = parsed
                                 result = if (incoming != current) RESULT_UPDATED else RESULT_UPTODATE
                                 delivered = true
+                                Log.d("TLP-Config", "fetched from $source updated=${incoming != current}")
                             }
                         }
                     } finally {
                         connection.disconnect()
                     }
                     if (delivered) break
-                } catch (_: Exception) {
+                } catch (e: Exception) {
                     try {
                         connection?.disconnect()
                     } catch (_: Exception) {
                     }
-                    // Try the next source (GitHub raw -> Netlify).
+                    Log.w("TLP-Config", "source failed: $source (${e.message})")
+                    // Try the next source (Netlify -> GitHub raw).
                 }
             }
             if (!delivered) {

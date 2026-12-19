@@ -131,17 +131,18 @@ You can also give a full `https://` URL as the image reference.
 The app fetches, in order:
 
 ```
+https://tlp-app.netlify.app/config/app_config.json            (immediate, no-cache)
 https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/config/app_config.json
-https://tlp-app.netlify.app/config/app_config.json        (fallback)
 ```
 
+* The Netlify site is linked to the **GitHub repo `Kaka-Doctor/TLP-APP`**
+  (branch `main`) and redeploys automatically after every push/commit.
 * The bundled copy inside the APK is always used when offline or when both
   remote sources fail.
 * A successfully fetched copy is cached in SharedPreferences and used on the
   next launch.
 * Info → **Refresh Content** forces an immediate check.
-* GitHub's raw file cache can take a few minutes to show a new commit; reopen
-  the app or use Refresh Content afterwards.
+* Logcat tag `TLP-Config` shows which source answered (`fetched from …`).
 
 ### How to change the app from GitHub (no Android Studio needed)
 
@@ -160,9 +161,11 @@ https://tlp-app.netlify.app/config/app_config.json        (fallback)
    `config/app_config.json` automatically.
 
 The repository root is the `android-app` project folder, so the Android
-source code and `config/` + `images/` sit together. `netlify.toml`
-disables caching for `/config/*`; if the Netlify site is linked to this repo
-it serves the same files as a fallback.
+source code and `config/` + `images/` sit together. Netlify serves the
+repository root and `netlify.toml` disables caching for `/config/*`, so every
+commit on `main` is live in the app as soon as Netlify finishes its automatic
+deploy (usually a few seconds). The raw GitHub URL works too because the
+repository is public.
 
 ## Features
 

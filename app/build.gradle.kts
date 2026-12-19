@@ -23,19 +23,19 @@ android {
         versionName = "8"
 
         // Remote, easy-to-edit content file. The whole android-app folder is
-        // pushed to the public GitHub repo Kaka-Doctor/TLP-APP, so editing
-        // config/app_config.json on GitHub publishes it immediately to the raw
-        // GitHub URL below. The Netlify site is kept as a second source. If
-        // both are unreachable the bundled/cached config is used.
+        // pushed to the GitHub repo Kaka-Doctor/TLP-APP; Netlify serves the
+        // repo root with caching disabled (Netlify redeploys on every push),
+        // so editing config/app_config.json on GitHub publishes it at
+        // CONFIG_URL immediately. The raw GitHub URL is the fallback.
         buildConfigField(
             "String",
             "CONFIG_URL",
-            "\"https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/config/app_config.json\""
+            "\"https://tlp-app.netlify.app/config/app_config.json\""
         )
         buildConfigField(
             "String",
-            "CONFIG_URL_NETLIFY",
-            "\"https://tlp-app.netlify.app/config/app_config.json\""
+            "CONFIG_URL_GITHUB",
+            "\"https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/config/app_config.json\""
         )
     }
 
