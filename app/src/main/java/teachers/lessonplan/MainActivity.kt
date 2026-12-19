@@ -421,6 +421,10 @@ class MainActivity : AppCompatActivity() {
             .commit()
         updateRibbonTitle()
         refreshBottomNav()
+        // Apply remote "ads" switches from the refreshed config right away
+        // (hide/show the banner, preload or drop full-screen ads).
+        AdsManager.onConfigChanged(this)
+        AdsManager.loadBanner(this, binding.bannerContainer)
     }
 
     // ------------------------------------------------------------------

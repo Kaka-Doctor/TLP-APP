@@ -33,19 +33,40 @@ import com.google.android.gms.ads.nativead.NativeAdView
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import org.json.JSONObject
 import teachers.lessonplan.MainActivity
 import teachers.lessonplan.R
+import teachers.lessonplan.data.ConfigRepository
 import java.lang.ref.WeakReference
 
 /**
  * Central AdMob helper for Teacher's Lesson Plan.
  *
  *  - adaptive banner: bottom of the app, above the bottom menu
- *  - interstitial: after every 15 app interactions
- *  - app open: every 15th launch of the app
- *  - rewarded: on every 10th open of the same lesson plan (opt-in dialog,
- *    reward = 30 minutes without ads)
- *  - native: top/bottom of the buy / download section screens
+ *  - interstitial: after every N app interactions (default 15)
+ *  - app open: every Nth launch of the app (default 15)
+ *  - rewarded: on every Nth open of the same lesson plan (default 10,
+ *    opt-in dialog, reward = 30 minutes without ads)
+ *  - native: bottom/top of the buy / download section screens
+ *
+ * Every format can be allowed or blocked remotely from GitHub through the
+ * top-level "ads" object in config/app_config.json:
+ *
+ *   "ads": {
+ *     "enabled": true,        // master switch: false turns off ALL ads
+ *     "banner": true,         // bottom banner (Home + in-app browser)
+ *     "interstitial": true,   // full-screen ad after interactions
+ *     "appOpen": true,        // full-screen ad on app launch
+ *     "rewarded": true,       // reward video dialog on lesson-plan icons
+ *     "native": true,         // native card in buy / download sections
+ *     "interstitialEvery": 15,
+ *     "appOpenEvery": 15,
+ *     "rewardedEvery": 10
+ *   }
+ *
+ * Missing keys default to allowed (true) / the default frequency, so an
+ * older config keeps working. Changes are picked up after the config is
+ * refreshed (next launch or Info -> Refresh Content).
  */
 object AdsManager {
 
@@ -62,10 +83,13 @@ object AdsManager {
     private const val PREF_ADFREE_UNTIL = "ad_free_until"
     private const val PREF_REWARD_PREFIX = "reward_open_"
 
-    private const val INTERSTITIAL_EVERY = 15
-    private const val APP_OPEN_EVERY = 15
-    private const val REWARDED_EVERY = 10
+    private const val DEFAULT_INTERSTITIAL_EVERY = 15
+    private const val DEFAULT_APP_OPEN_EVERY = 15
+    private const val DEFAULT_REWARDED_EVERY = 10
     private const val AD_FREE_MS = 30 * 60 * 1000L
+
+    private const val BANNER_MAX_RETRIES = 3
+    private const val NATIVE_MAX_RETRIES = 2
 
     private var currentActivity: WeakReference<Activity>? = null
     private var appOpenAd: AppOpenAd? = null
@@ -74,8 +98,10 @@ object AdsManager {
     private var showingInterstitial = false
     private var interstitialAd: InterstitialAd? = null
     private var interstitialLoading = false
+    private var interstitialDue = false
     private var rewardedAd: RewardedAd? = null
     private var rewardedLoading = false
+    private var rewardedDueKey: String? = null
     private var nativeAdLoader: AdLoader? = null
 
     private var appRef: Application? = null
@@ -84,6 +110,32 @@ object AdsManager {
 
     @Volatile
     private var sdkInitialized = false
+
+    // ------------------------------------------------------------------
+    // remote ads switches (config/app_config.json -> "ads")
+    // ------------------------------------------------------------------
+
+    private fun adsConfig(context: Context): JSONObject? =
+        ConfigRepository.config(context.applicationContext).optJSONObject("ads")
+
+    /** Master switch: false hides every ad format. Defaults to true. */
+    fun areAdsEnabled(context: Context): Boolean =
+        adsConfig(context)?.optBoolean("enabled", true) ?: true
+
+    /**
+     * True when the given format ("banner", "interstitial", "appOpen",
+     * "rewarded", "native") is allowed by the remote config.
+     */
+    fun isFormatEnabled(context: Context, format: String): Boolean {
+        val ads = adsConfig(context) ?: return true
+        if (!ads.optBoolean("enabled", true)) return false
+        return ads.optBoolean(format, true)
+    }
+
+    private fun every(context: Context, key: String, default: Int): Int {
+        val ads = adsConfig(context) ?: return default
+        return ads.optInt(key, default).coerceIn(1, 1000)
+    }
 
     // ------------------------------------------------------------------
     // lifecycle / helpers
@@ -101,12 +153,15 @@ object AdsManager {
         }
     }
 
-    /** True while the user has an active rewarded "no ads" window. */
-    fun isAdFree(context: Context): Boolean {
+    /** Milliseconds left in the rewarded "no ads" window (0 when none). */
+    private fun adFreeRemaining(context: Context): Long {
         val until = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getLong(PREF_ADFREE_UNTIL, 0L)
-        return until > System.currentTimeMillis()
+        return (until - System.currentTimeMillis()).coerceAtLeast(0L)
     }
+
+    /** True while the user has an active rewarded "no ads" window. */
+    fun isAdFree(context: Context): Boolean = adFreeRemaining(context) > 0L
 
     /**
      * Safe to call more than once. Called after the first frame is drawn so
@@ -121,7 +176,9 @@ object AdsManager {
             val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val launches = prefs.getInt(PREF_LAUNCHES, 0) + 1
             prefs.edit().putInt(PREF_LAUNCHES, launches).apply()
-            wantAppOpen = launches % APP_OPEN_EVERY == 0
+            val every = every(app, "appOpenEvery", DEFAULT_APP_OPEN_EVERY)
+            wantAppOpen = launches % every == 0 && isFormatEnabled(app, "appOpen")
+            Log.d(AD_TAG, "launch #$launches appOpenEvery=$every wantAppOpen=$wantAppOpen")
         }
 
         initSdkIfPossible(app, allowAppOpen = true)
@@ -156,6 +213,16 @@ object AdsManager {
             // Advertising must never break the app.
         }
 
+        // Master switch off: keep the SDK initialised (so turning ads back on
+        // can work without restarting) but never request anything.
+        if (!areAdsEnabled(app)) {
+            wantAppOpen = false
+            appOpenAd = null
+            interstitialAd = null
+            rewardedAd = null
+            return
+        }
+
         if (allowAppOpen && wantAppOpen) {
             loadAppOpen(app)
         } else {
@@ -163,6 +230,48 @@ object AdsManager {
         }
         loadInterstitial(app)
         loadRewarded(app)
+    }
+
+    /**
+     * Re-applies the remote "ads" switches after config/app_config.json has
+     * been refreshed. Called by MainActivity when content is rebuilt and when
+     * Info -> Refresh Content finishes.
+     */
+    fun onConfigChanged(activity: Activity) {
+        if (!areAdsEnabled(activity)) {
+            wantAppOpen = false
+            appOpenAd = null
+            interstitialAd = null
+            rewardedAd = null
+            interstitialDue = false
+            rewardedDueKey = null
+            Log.d(AD_TAG, "remote config: ALL ADS DISABLED")
+            return
+        }
+        if (!isFormatEnabled(activity, "appOpen")) {
+            wantAppOpen = false
+            appOpenAd = null
+        }
+        if (!isFormatEnabled(activity, "interstitial")) {
+            interstitialAd = null
+            interstitialDue = false
+        } else {
+            loadInterstitial(activity.applicationContext)
+        }
+        if (!isFormatEnabled(activity, "rewarded")) {
+            rewardedAd = null
+            rewardedDueKey = null
+        } else {
+            loadRewarded(activity.applicationContext)
+        }
+        Log.d(
+            AD_TAG,
+            "remote config: banner=${isFormatEnabled(activity, "banner")} " +
+                "interstitial=${isFormatEnabled(activity, "interstitial")} " +
+                "appOpen=${isFormatEnabled(activity, "appOpen")} " +
+                "rewarded=${isFormatEnabled(activity, "rewarded")} " +
+                "native=${isFormatEnabled(activity, "native")}"
+        )
     }
 
     /**
@@ -188,6 +297,7 @@ object AdsManager {
     // ------------------------------------------------------------------
 
     private fun loadAppOpen(context: Context) {
+        if (!isFormatEnabled(context, "appOpen")) return
         if (!isOnline(context)) return
         try {
             AppOpenAd.load(
@@ -221,7 +331,7 @@ object AdsManager {
         val ad = appOpenAd ?: return
         val activity = currentActivity?.get() ?: return
         if (activity !is MainActivity || activity.isFinishing || activity.isDestroyed) return
-        if (isAdFree(activity)) {
+        if (isAdFree(activity) || !isFormatEnabled(activity, "appOpen")) {
             wantAppOpen = false
             appOpenAd = null
             return
@@ -247,15 +357,26 @@ object AdsManager {
     }
 
     // ------------------------------------------------------------------
-    // interstitial (after every 15th interaction)
+    // interstitial (after every Nth interaction, default 15)
     // ------------------------------------------------------------------
 
     fun onInteraction(activity: Activity) {
-        if (!isOnline(activity) || isAdFree(activity)) return
+        if (!isFormatEnabled(activity, "interstitial") || !isOnline(activity) || isAdFree(activity)) {
+            interstitialDue = false
+            return
+        }
         val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val count = prefs.getInt(PREF_INTERACTIONS, 0) + 1
         prefs.edit().putInt(PREF_INTERACTIONS, count).apply()
-        if (count % INTERSTITIAL_EVERY != 0) return
+        val every = every(activity, "interstitialEvery", DEFAULT_INTERSTITIAL_EVERY)
+        if (count % every == 0) {
+            interstitialDue = true
+            Log.d(AD_TAG, "interaction #$count -> interstitial due (every $every)")
+        }
+        // If the Nth interaction opened another screen (browser, in-app
+        // page) the ad could not be shown then; it stays due and is shown on
+        // the next interaction instead of waiting another full cycle.
+        if (!interstitialDue) return
         if (showingAppOpen || showingInterstitial) return
 
         val ad = interstitialAd
@@ -266,13 +387,14 @@ object AdsManager {
         interstitialAd = null
         activity.window.decorView.postDelayed({
             if (activity.isFinishing || activity.isDestroyed || isAdFree(activity) ||
-                !activity.hasWindowFocus()
+                !isFormatEnabled(activity, "interstitial") || !activity.hasWindowFocus()
             ) {
                 // Another screen took focus (e.g. a lesson plan page opened).
-                // Keep the loaded ad for the next interaction.
+                // Keep the loaded ad and the "due" flag for the next interaction.
                 if (interstitialAd == null) interstitialAd = ad
                 return@postDelayed
             }
+            interstitialDue = false
             showingInterstitial = true
             ad.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {
@@ -290,11 +412,13 @@ object AdsManager {
             } catch (_: Exception) {
                 showingInterstitial = false
                 if (interstitialAd == null) interstitialAd = ad
+                interstitialDue = true
             }
         }, 350)
     }
 
     private fun loadInterstitial(context: Context) {
+        if (!isFormatEnabled(context, "interstitial")) return
         if (!isOnline(context) || interstitialLoading || interstitialAd != null) return
         interstitialLoading = true
         try {
@@ -305,11 +429,16 @@ object AdsManager {
                 object : InterstitialAdLoadCallback() {
                     override fun onAdLoaded(ad: InterstitialAd) {
                         interstitialLoading = false
-                        interstitialAd = ad
+                        if (!isFormatEnabled(context, "interstitial") || !areAdsEnabled(context)) {
+                            interstitialAd = null
+                        } else {
+                            interstitialAd = ad
+                        }
                     }
 
                     override fun onAdFailedToLoad(error: LoadAdError) {
                         interstitialLoading = false
+                        Log.w(AD_TAG, "interstitial failed: ${error.code} ${error.message}")
                     }
                 }
             )
@@ -337,7 +466,16 @@ object AdsManager {
         val count = prefs.getInt(key, 0) + 1
         prefs.edit().putInt(key, count).apply()
 
-        if (count % REWARDED_EVERY != 0 || isAdFree(activity) || !isOnline(activity)) {
+        val every = every(activity, "rewardedEvery", DEFAULT_REWARDED_EVERY)
+        if (count % every == 0) {
+            // Remember that an offer is due so a not-yet-loaded ad is offered
+            // on the next tap instead of being skipped until the next cycle.
+            rewardedDueKey = rewardKey
+            Log.d(AD_TAG, "rewarded due for $rewardKey (open #$count, every $every)")
+        }
+        if (rewardedDueKey != rewardKey || isAdFree(activity) || !isOnline(activity) ||
+            !isFormatEnabled(activity, "rewarded")
+        ) {
             open()
             return
         }
@@ -347,6 +485,7 @@ object AdsManager {
             open()
             return
         }
+        rewardedDueKey = null
 
         var finished = false
         val proceed: () -> Unit = {
@@ -402,6 +541,7 @@ object AdsManager {
     }
 
     private fun loadRewarded(context: Context) {
+        if (!isFormatEnabled(context, "rewarded")) return
         if (!isOnline(context) || rewardedLoading || rewardedAd != null) return
         rewardedLoading = true
         try {
@@ -412,11 +552,12 @@ object AdsManager {
                 object : RewardedAdLoadCallback() {
                     override fun onAdLoaded(ad: RewardedAd) {
                         rewardedLoading = false
-                        rewardedAd = ad
+                        rewardedAd = if (isFormatEnabled(context, "rewarded")) ad else null
                     }
 
                     override fun onAdFailedToLoad(error: LoadAdError) {
                         rewardedLoading = false
+                        Log.w(AD_TAG, "rewarded failed: ${error.code} ${error.message}")
                     }
                 }
             )
@@ -430,77 +571,138 @@ object AdsManager {
     // ------------------------------------------------------------------
 
     fun loadBanner(activity: Activity, container: FrameLayout) {
-        Log.d(AD_TAG, "loadBanner: adFree=${isAdFree(activity)} online=${isOnline(activity)} children=${container.childCount} vis=${container.visibility}")
-        if (isAdFree(activity) || !isOnline(activity)) {
+        Log.d(
+            AD_TAG,
+            "loadBanner: enabled=${isFormatEnabled(activity, "banner")} adFree=${isAdFree(activity)} " +
+                "online=${isOnline(activity)} children=${container.childCount} vis=${container.visibility}"
+        )
+        if (!isFormatEnabled(activity, "banner")) {
+            container.tag = false
+            container.removeAllViews()
+            container.visibility = View.GONE
+            Log.d(AD_TAG, "banner hidden: disabled by remote config")
+            return
+        }
+        if (isAdFree(activity)) {
+            container.tag = false
+            container.removeAllViews()
+            container.visibility = View.GONE
+            scheduleBannerAfterAdFree(activity, container)
+            return
+        }
+        if (!isOnline(activity)) {
             container.visibility = View.GONE
             return
         }
         container.post {
-            if (activity.isFinishing || activity.isDestroyed) return@post
-            if (isAdFree(activity)) {
-                container.visibility = View.GONE
-                return@post
-            }
-            // Idempotent: a banner may already be attached from a previous
-            // resume; never add a second AdView.
-            if (container.childCount > 0) {
-                if (container.tag == true) container.visibility = View.VISIBLE
-                return@post
-            }
+            loadBannerInternal(activity, container, attempt = 0)
+        }
+    }
 
-            val density = activity.resources.displayMetrics.density
-            // The container starts GONE, so its own measured width is 0.
-            // Take the available width from its parent instead.
-            val parent = container.parent as? View
-            val parentWidth = parent?.width ?: 0
-            val outerWidth = if (parentWidth > 0) {
-                parentWidth - (parent?.paddingLeft ?: 0) - (parent?.paddingRight ?: 0)
+    /** Re-checks the banner when the rewarded no-ads window ends. */
+    private fun scheduleBannerAfterAdFree(activity: Activity, container: FrameLayout) {
+        val remaining = adFreeRemaining(activity)
+        container.postDelayed({
+            if (!activity.isFinishing && !activity.isDestroyed) {
+                loadBanner(activity, container)
+            }
+        }, remaining + 300L)
+    }
+
+    private fun loadBannerInternal(activity: Activity, container: FrameLayout, attempt: Int) {
+        if (activity.isFinishing || activity.isDestroyed) return
+        if (!isFormatEnabled(activity, "banner")) {
+            container.tag = false
+            container.removeAllViews()
+            container.visibility = View.GONE
+            return
+        }
+        if (isAdFree(activity)) {
+            container.tag = false
+            container.removeAllViews()
+            container.visibility = View.GONE
+            scheduleBannerAfterAdFree(activity, container)
+            return
+        }
+        if (!isOnline(activity)) {
+            container.visibility = View.GONE
+            return
+        }
+        // Idempotent: a banner may already be attached (loaded or still
+        // loading) from a previous call; never add a second AdView.
+        if (container.childCount > 0) {
+            if (container.tag == true) container.visibility = View.VISIBLE
+            return
+        }
+
+        val density = activity.resources.displayMetrics.density
+        // The container starts GONE, so its own measured width is 0.
+        // Take the available width from its parent instead.
+        val parent = container.parent as? View
+        val parentWidth = parent?.width ?: 0
+        val outerWidth = if (parentWidth > 0) {
+            parentWidth - (parent?.paddingLeft ?: 0) - (parent?.paddingRight ?: 0)
+        } else {
+            activity.resources.displayMetrics.widthPixels
+        }
+        val availablePx = outerWidth - container.paddingStart - container.paddingEnd
+        Log.d(AD_TAG, "loadBanner post: parentWidth=$parentWidth outer=$outerWidth avail=$availablePx attempt=$attempt")
+        if (availablePx <= 0) return
+        val widthDp = (availablePx / density).toInt()
+        val adSize =
+            AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, widthDp)
+
+        val adView = AdView(activity).apply {
+            layoutParams = if (adSize.height > 0) {
+                FrameLayout.LayoutParams(
+                    (adSize.width * density).toInt(),
+                    (adSize.height * density).toInt(),
+                    Gravity.CENTER_HORIZONTAL
+                )
             } else {
-                activity.resources.displayMetrics.widthPixels
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT
+                )
             }
-            val availablePx = outerWidth - container.paddingStart - container.paddingEnd
-            Log.d(AD_TAG, "loadBanner post: parentWidth=$parentWidth outer=$outerWidth avail=$availablePx tag=${container.tag}")
-            if (availablePx <= 0) return@post
-            val widthDp = (availablePx / density).toInt()
-            val adSize =
-                AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, widthDp)
-
-            val adView = AdView(activity).apply {
-                layoutParams = if (adSize.height > 0) {
-                    FrameLayout.LayoutParams(
-                        (adSize.width * density).toInt(),
-                        (adSize.height * density).toInt(),
-                        Gravity.CENTER_HORIZONTAL
-                    )
-                } else {
-                    FrameLayout.LayoutParams(
-                        FrameLayout.LayoutParams.MATCH_PARENT,
-                        FrameLayout.LayoutParams.WRAP_CONTENT
-                    )
-                }
-                setAdSize(adSize)
-                adUnitId = BANNER_ID
-                adListener = object : AdListener() {
-                    override fun onAdLoaded() {
-                        Log.d(AD_TAG, "banner loaded: ${adSize.width}x${adSize.height}dp childSize=${width}x${height}")
-                        container.tag = true
-                        container.visibility = View.VISIBLE
-                    }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        Log.w(AD_TAG, "banner failed: ${error.code} ${error.message}")
-                        // Drop the failed view so the next screen/resume can
-                        // request a fresh banner instead of staying empty.
+            setAdSize(adSize)
+            adUnitId = BANNER_ID
+            adListener = object : AdListener() {
+                override fun onAdLoaded() {
+                    Log.d(AD_TAG, "banner loaded: ${adSize.width}x${adSize.height}dp childSize=${width}x${height}")
+                    if (!isFormatEnabled(activity, "banner") || isAdFree(activity)) {
                         container.tag = false
                         container.removeAllViews()
                         container.visibility = View.GONE
+                        return
+                    }
+                    container.tag = true
+                    container.visibility = View.VISIBLE
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    Log.w(AD_TAG, "banner failed: ${error.code} ${error.message} (attempt ${attempt + 1})")
+                    // Drop the failed view so a resume/next call can request a
+                    // fresh banner instead of staying empty.
+                    container.tag = false
+                    container.removeAllViews()
+                    container.visibility = View.GONE
+                    // Automatic retry with backoff while this screen is open
+                    // (covers a slow / flaky network at launch).
+                    if (attempt < BANNER_MAX_RETRIES) {
+                        container.postDelayed({
+                            if (!activity.isFinishing && !activity.isDestroyed) {
+                                loadBannerInternal(activity, container, attempt + 1)
+                            }
+                        }, 4000L * (attempt + 1))
                     }
                 }
             }
-            container.removeAllViews()
-            container.addView(adView)
-            adView.loadAd(AdRequest.Builder().build())
         }
+        container.tag = null
+        container.removeAllViews()
+        container.addView(adView)
+        adView.loadAd(AdRequest.Builder().build())
     }
 
     // ------------------------------------------------------------------
@@ -508,8 +710,16 @@ object AdsManager {
     // ------------------------------------------------------------------
 
     fun loadNativeAd(context: Context, container: FrameLayout) {
+        loadNativeAdInternal(context, container, attempt = 0)
+    }
+
+    private fun loadNativeAdInternal(context: Context, container: FrameLayout, attempt: Int) {
         container.removeAllViews()
         container.visibility = View.GONE
+        if (!isFormatEnabled(context, "native")) {
+            Log.d(AD_TAG, "native ad hidden: disabled by remote config")
+            return
+        }
         if (isAdFree(context) || !isOnline(context)) return
 
         val adView = LayoutInflater.from(context)
@@ -519,7 +729,9 @@ object AdsManager {
         val loader = AdLoader.Builder(context, NATIVE_ID)
             .forNativeAd { nativeAd ->
                 nativeAdLoader = null
-                if (container.childCount == 0) {
+                if (container.indexOfChild(adView) < 0 ||
+                    !isFormatEnabled(context, "native") || isAdFree(context)
+                ) {
                     nativeAd.destroy()
                     return@forNativeAd
                 }
@@ -527,11 +739,20 @@ object AdsManager {
                 adView.tag = nativeAd
                 container.visibility = View.VISIBLE
                 adView.visibility = View.VISIBLE
+                Log.d(AD_TAG, "native ad loaded")
             }
             .withAdListener(object : AdListener() {
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     nativeAdLoader = null
                     container.visibility = View.GONE
+                    Log.w(AD_TAG, "native failed: ${error.code} ${error.message} (attempt ${attempt + 1})")
+                    if (attempt < NATIVE_MAX_RETRIES) {
+                        container.postDelayed({
+                            if (container.isAttachedToWindow && container.childCount > 0) {
+                                loadNativeAdInternal(context, container, attempt + 1)
+                            }
+                        }, 4000L * (attempt + 1))
+                    }
                 }
             })
             .build()
@@ -542,6 +763,13 @@ object AdsManager {
             nativeAdLoader = null
             container.removeAllViews()
             container.visibility = View.GONE
+            if (attempt < NATIVE_MAX_RETRIES) {
+                container.postDelayed({
+                    if (container.isAttachedToWindow && container.childCount > 0) {
+                        loadNativeAdInternal(context, container, attempt + 1)
+                    }
+                }, 4000L * (attempt + 1))
+            }
         }
     }
 

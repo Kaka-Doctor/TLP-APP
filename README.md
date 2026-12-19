@@ -47,6 +47,7 @@ driven by **`config/app_config.json`** and **`images/`**.
 | `home` | Section id opened first (currently `home_free`). |
 | `bottomMenu` | Array of bottom-menu tabs. |
 | `sections` | Map of every section id to its screen definition. |
+| `ads` | Remote switches that allow/block every ad format (see below). |
 
 ### Bottom menu
 
@@ -167,6 +168,55 @@ commit on `main` is live in the app as soon as Netlify finishes its automatic
 deploy (usually a few seconds). The raw GitHub URL works too because the
 repository is public.
 
+## Allow or block ads from GitHub
+
+All ads are controlled by the top-level **`ads`** object in
+`config/app_config.json`:
+
+```json
+"ads": {
+  "enabled": true,
+  "banner": true,
+  "interstitial": true,
+  "appOpen": true,
+  "rewarded": true,
+  "native": true,
+  "interstitialEvery": 15,
+  "appOpenEvery": 15,
+  "rewardedEvery": 10
+}
+```
+
+| Key | `true` (allow) | `false` (disallow) | Where the ad appears |
+| --- | --- | --- | --- |
+| `enabled` | Master switch ON | **ALL ads off** (overrides every key below) | Whole app |
+| `banner` | Bottom banner | No banner | Bottom of Home/sections (above bottom menu) and in-app browser |
+| `interstitial` | Full-screen ad after `interstitialEvery` interactions (default 15) | Never | After tapping menu/option cards |
+| `appOpen` | Full-screen ad on every `appOpenEvery` launch (default 15) | Never | When the app opens |
+| `rewarded` | Reward-video dialog every `rewardedEvery` open of the same lesson-plan icon (default 10) | No dialog, icon opens directly | Five lesson-plan icons (opt-in, 30 min ad-free) |
+| `native` | Native card ad on sections with `"nativeAd": true` | Never | TIE BOOKS, Buy Schemes, Log-books, Notes, Download Maarifa/Games/Movies |
+| `interstitialEvery`, `appOpenEvery`, `rewardedEvery` | How many interactions / launches / same-icon opens before the ad (minimum 1) | — | Full-screen ads |
+
+**How to turn ads off/on from GitHub (no rebuild):**
+
+1. Open `https://github.com/Kaka-Doctor/TLP-APP/blob/main/config/app_config.json`
+   → pencil (Edit).
+2. To **disallow all ads**, set `"enabled": false`. To disallow only one
+   format, set e.g. `"banner": false`, `"native": false`, `"interstitial": false`,
+   `"appOpen": false` or `"rewarded": false`.
+3. Tap **Commit changes**.
+4. In the phone app open **Info → Refresh Content** (or simply reopen the app
+   after a few seconds). The banner/native ads disappear or reappear right
+   away; full-screen ads follow the new setting on the next interaction.
+5. Set `"enabled": true` (and the individual keys to `true`) to allow ads
+   again and commit.
+
+Missing or omitted keys default to allowed (`true`) and the default
+frequencies, so an older config keeps showing ads. If the phone is offline or
+the remote config cannot be fetched, the last downloaded config keeps applying.
+Logcat tag `TLP-Ads` prints the active switches after each refresh
+(`remote config: banner=… interstitial=…`).
+
 ## Features
 
 * Top bar ribbon with logo, screen title, Share, Settings and Info.
@@ -201,8 +251,11 @@ repository is public.
   link".
 * Banner ad at the bottom of the app, always above the phone's navigation
   bar: above the bottom menu on Home / sections, and at the bottom of in-app
-  WebView screens, when online and not in a rewarded ad-free window.
-* Ads:
+  WebView screens, when online and not in a rewarded ad-free window. Failed
+  banner/native requests retry automatically, the banner returns when the
+  30-minute ad-free window ends, and a due interstitial is shown on the next
+  interaction if focus had moved to another screen.
+* Ads (all can be allowed/blocked remotely via `ads` in the config):
   * App ID `ca-app-pub-1140937653257402~7886453557`
   * Banner `…/7459595064` — bottom of the app, above the bottom menu, and in
     the in-app browser screens.
@@ -210,9 +263,9 @@ repository is public.
   * App open `…/2357826717` — every 15th app launch.
   * Rewarded `…/1898846152` — every 10th open of the same lesson-plan icon,
     with an opt-in dialog; reward is 30 minutes without ads.
-  * Native `…/3959333751` — top/bottom of Buy Schemes, Buy Log-books,
-    Buy Notes, Download Maarifa, Download Games and Download Movies screens,
-    and the TIE BOOKS screen (label shown as "Ad · Sponsored").
+  * Native `…/3959333751` — bottom of TIE BOOKS, Buy Schemes, Buy Log-books,
+    Buy Notes, Download Maarifa, Download Games and Download Movies screens
+    (label shown as "Ad · Sponsored").
 
 ## Privacy
 

@@ -1,6 +1,17 @@
 {
   "schemaVersion": 1,
   "configVersion": 2,
+  "ads": {
+    "enabled": true,
+    "banner": true,
+    "interstitial": true,
+    "appOpen": true,
+    "rewarded": true,
+    "native": true,
+    "interstitialEvery": 15,
+    "appOpenEvery": 15,
+    "rewardedEvery": 10
+  },
   "appName": "TEACHER'S LESSON PLAN",
   "shareSubject": "I recommend you this app",
   "shareText": "💥 𝗟𝗲𝘀𝘀𝗼𝗻 𝗣𝗹𝗮𝗻 𝘇𝗼𝘁𝗲 𝗻𝗶 𝗯𝘂𝗿𝗲 💯✅ \n\n⬇ 𝗣𝗮𝗸𝘂𝗮 𝗔𝗽𝗽 𝘆𝗮𝗸𝗼 ya 𝗟𝗲𝘀𝘀𝗼𝗻 𝗣𝗹𝗮𝗻 𝗵𝗮𝗽𝗮 👇\nhttps://play.google.com/store/apps/details?id=teachers.lessonplan\n🍎💻 𝗞𝘄𝗮 𝘄𝗮𝘁𝘂𝗺𝗶𝗮𝗷𝗶 𝘄𝗮 𝗶𝗣𝗵𝗼𝗻𝗲 𝗻𝗮 𝗗𝗲𝘀𝗸𝘁𝗼𝗽, 𝗯𝗼𝗻𝘆𝗲𝘇𝗮 𝗵𝗮𝗽𝗮 👇\nhttps://online-tie-books-primary.netlify.app/#lessonplans\n\nBIDHAA ZINAZOUZWA KWENYE APP YETU NI:\n📚 𝙎𝙘𝙝𝙚𝙢𝙚𝙨 (𝙈𝙖𝙖𝙯𝙞𝙢𝙞𝙤) 𝙮𝙖 𝙢𝙖𝙨𝙤𝙢𝙤 𝙮𝙤𝙩𝙚 𝙋𝙧𝙞𝙢𝙖𝙧𝙮 & 𝙎𝙚𝙘𝙤𝙣𝙙𝙖𝙧𝙮 𝙏𝙖𝙣𝙯𝙖𝙣𝙞𝙖 🇹🇿 👇\nhttps://harakapay.netlify.app/schemes-form-one (@ 1,500 TZS).\n\n📒 𝙇𝙤𝙜𝙗𝙤𝙤𝙠 (𝙎𝙝𝙖𝙟𝙖𝙧𝙖) 𝙯𝙖 𝙢𝙖𝙨𝙤𝙢𝙤 𝙮𝙤𝙩𝙚 𝙋𝙧𝙞𝙢𝙖𝙧𝙮 & 𝙎𝙚𝙘𝙤𝙣𝙙𝙖𝙧𝙮 𝙏𝙖𝙣𝙯𝙖𝙣𝙞𝙖 🇹🇿 👇\nhttps://harakapay.netlify.app/logbooks-secondary (@ 1,500 TZS).\n\n📚 𝙉𝙤𝙩𝙚𝙨 (𝙉𝙪𝙠𝙪𝙪) 𝙯𝙖 𝙢𝙖𝙨𝙤𝙢𝙤 𝙮𝙤𝙩𝙚 𝙋𝙧𝙞𝙢𝙖𝙧𝙮 & 𝙎𝙚𝙘𝙤𝙣𝙙𝙖𝙧𝙮 𝙏𝙖𝙣𝙯𝙖𝙣𝙞𝙖 🇹🇿 👇\nhttps://harakapay.netlify.app/notes-secondary (@ 1,500 TZS).",
