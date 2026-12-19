@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangazo la Malipo ya Lesson Plan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .announcement-badge {
+            background: #ff6b6b;
+            color: white;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .intro {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2a5298;
+        }
+
+        .intro h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .intro p {
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .payment-list {
+            margin: 30px 0;
+        }
+
+        .payment-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .payment-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .payment-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.1em;
+        }
+
+        .payment-title {
+            color: #1e3c72;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .payment-details {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .amount {
+            background: #fff3cd;
+            color: #856404;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1em;
+            border: 1px solid #ffc107;
+        }
+
+        .date {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid #17a2b8;
+        }
+
+        .icon {
+            margin-right: 5px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #e0e0e0;
+        }
+
+        .footer-note {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .contact-info p {
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .important-notice {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .important-notice h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .important-notice ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .important-notice li {
+            margin: 8px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .payment-details {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📢 TANGAZO MUHIMU</h1>
+            <p class="subtitle">Mabadiliko ya Malipo ya Lesson Plan (Andalio la Somo)</p>
+            <span class="announcement-badge">Soma Kwa Makini</span>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <h2>Habari za Malipo Mapya</h2>
+                <p>Tunatoa taarifa kwa walimu wote kuwa kuanzia mwezi Julai - 2026, malipo ya Lesson Plan (Andalio la Somo) yatabadilika kama ifuatavyo:</p>
+            </div>
+
+            <div class="payment-list">
+                <div class="payment-item">
+                    <div class="payment-title">
+                        <span class="payment-number">1</span>
+                        Lesson Plan for Primary Schools
+                    </div>
+                    <div class="payment-details">
+                        <div class="amount">
+                            <span class="icon">💰</span> Tsh 300/=
+                        </div>
+                        <div class="date">
+                            <span class="icon">📅</span> Kuanzia: 01 Julai 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-item">
+                    <div class="payment-title">
+                        <span class="payment-number">2</span>
+                        Lesson Plan for Secondary Schools
+                    </div>
+                    <div class="payment-details">
+                        <div class="amount">
+                            <span class="icon">💰</span> Tsh 300/=
+                        </div>
+                        <div class="date">
+                            <span class="icon">📅</span> Kuanzia: 01 Julai 2026
+                        </div>
+                    </div>
+                </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="important-notice">
+                <h3>⚠️ Kumbuka:</h3>
+                <ul>
+                    <li>Malipo haya yataanza kutekelezwa kwa tarehe zilizotajwa hapo juu</li>
+                    <li>Malipo ni kwa kila 'session' ambapo ndani ya session moja unaweza kutengeneza lesson plan nyingi, kabla ya kutoka kwenye ukurasa huo.</li>
+                    <li>Kwa maswali zaidi, wasiliana na mamlaka husika</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="footer-note"><strong>Tunashukuru kwa ushirikiano wenu!</strong></p>
+            <p class="footer-note">Andalio Bora kwa walimu wote 💯✅</p>
+            
+            <div class="contact-info">
+                <p><strong>📬 Wasiliana Nasi:</strong> <a href="whatsapp://send?text=Habari, Teacher’s Lesson Plan, mimi ni &phone=255797062863">WhatsApp</a> </p>
+                
+            </div>
+
+            <p style="margin-top: 25px; color: #999; font-size: 0.9em;">
+                Imetolewa: Juni 2026 | Teacher's Lesson Plan
+            </p>
+        </div>
+    </div>
+</body>
+</html>

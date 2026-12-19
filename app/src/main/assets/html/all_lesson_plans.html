@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lesson Plan Portal — Academic Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+
+    /* ── Outer container ── */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: linear-gradient(135deg, #1a3a5c, #2d6a9f);
+      color: white;
+      padding: 32px 30px 28px;
+      text-align: center;
+    }
+    .site-header .institution-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 12px;
+    }
+    .site-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .site-header h1 em {
+      font-style: italic;
+      color: #a8d4f5;
+    }
+    .site-header p {
+      font-size: 0.97rem;
+      opacity: 0.85;
+      font-style: italic;
+    }
+
+    /* ── Ornament divider inside container ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 35px 0;
+    }
+    .ornament-line { flex: 1; height: 1px; background: #e0e6ed; }
+    .ornament-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #2d6a9f;
+      white-space: nowrap;
+    }
+
+    /* ── Grid ── */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      padding: 24px 30px 30px;
+    }
+    @media (max-width: 620px) {
+      .portal-grid { grid-template-columns: 1fr; }
+      .site-header { padding: 24px 18px 20px; }
+      .ornament { padding: 18px 18px 0; }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      background: #f8fbff;
+      border: 2px solid #c8d5e3;
+      border-radius: 8px;
+      padding: 28px 24px 24px;
+      text-decoration: none;
+      color: #1a3a5c;
+      display: block;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(.22,.68,0,1.2),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease;
+      box-shadow: 0 4px 14px rgba(26,58,92,0.08);
+    }
+    .card:hover {
+      transform: translateY(-5px) scale(1.012);
+      border-color: var(--card-accent, #2d6a9f);
+      box-shadow: 0 14px 36px rgba(26,58,92,0.18);
+    }
+    /* Top accent strip */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--card-accent, #2d6a9f);
+      border-radius: 8px 8px 0 0;
+      transition: height 0.3s ease;
+    }
+    .card:hover::before { height: 6px; }
+
+    /* Per-card accent colors */
+    .card-1 { --card-accent: #1a3a5c; }
+    .card-2 { --card-accent: #2d6a9f; }
+    .card-3 { --card-accent: #1a7a4a; }
+    .card-4 { --card-accent: #c0392b; }
+
+    /* Watermark numeral */
+    .card-num {
+      position: absolute;
+      right: 14px;
+      top: 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: rgba(26,58,92,0.06);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.56rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border: 1px solid var(--card-accent, #2d6a9f);
+      color: var(--card-accent, #2d6a9f);
+      margin-bottom: 12px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.6);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #1a3a5c;
+      margin-bottom: 9px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #5a6a7e;
+      font-style: italic;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--card-accent, #2d6a9f);
+      font-weight: 700;
+      transition: gap 0.25s ease;
+    }
+    .card:hover .card-cta { gap: 12px; }
+    .card-cta svg {
+      width: 13px; height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-cta svg { transform: translateX(4px); }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: 18px 20px 20px;
+      border-top: 2px solid #e0e6ed;
+      font-size: 0.83rem;
+      color: #8a9ab0;
+      font-style: italic;
+    }
+    .site-footer strong { color: #2d6a9f; font-style: normal; }
+
+    /* ── Entrance animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .container   { animation: fadeUp 0.6s ease both; }
+    .card        { animation: fadeUp 0.6s ease both; }
+    .card:nth-child(1) { animation-delay: 0.15s; }
+    .card:nth-child(2) { animation-delay: 0.25s; }
+    .card:nth-child(3) { animation-delay: 0.35s; }
+    .card:nth-child(4) { animation-delay: 0.45s; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="site-header">
+      <p class="institution-label"></p>
+      <h1>📚 Teacher's <em>Lesson Plan</em> Portal 🍎</h1>
+      <p>Select your curriculum level below to open the lesson plan application</p>
+    </div>
+
+    <!-- Section label -->
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <span class="ornament-text">Choose Your Curriculum</span>
+      <div class="ornament-line"></div>
+    </div>
+
+    <!-- Cards -->
+    <div class="portal-grid">
+
+      <!-- Card 1 -->
+      <a class="card card-1" href="https://online-tie-books-primary.netlify.app/sec-old-all/" target="_blank" rel="noopener noreferrer">
+        <span class="card-num">I</span>
+        <span class="card-tag">LESSON PLAN</span>
+        <h2 class="card-title">SECONDARY SCHOOL - OLD FORMAT</h2>
+        <p class="card-desc">Traditional lesson frameworks for secondary-level educators, grounded in time-honoured instructional methodology.</p>
+        <span class="card-cta">
+          Open Application
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </span>
+      </a>
+
+      <!-- Card 2 -->
+      <a class="card card-2" href="https://online-tie-books-primary.netlify.app/sec-new-eng/" target="_blank" rel="noopener noreferrer">
+        <span class="card-num">II</span>
+        <span class="card-tag">LESSON PLAN</span>
+        <h2 class="card-title">SECONDARY SCHOOL - NEW FORMAT</h2>
+        <p class="card-desc">Progressive lesson plans for secondary educators embracing reformed, outcome-based approaches to teaching.</p>
+        <span class="card-cta">
+          Open Application
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </span>
+      </a>
+
+      <!-- Card 3 -->
+      <a class="card card-3" href="https://online-tie-books-primary.netlify.app/primary-swa-lesson-plan/" target="_blank" rel="noopener noreferrer">
+        <span class="card-num">III</span>
+        <span class="card-tag">LESSON PLAN</span>
+        <h2 class="card-title">PRIMARY SCHOOL - SWAHILI MEDIUM</h2>
+        <p class="card-desc">Kiswahili-medium lesson plans tailored for primary school educators, nurturing foundational literacy and expression.</p>
+        <span class="card-cta">
+          Open Application
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </span>
+      </a>
+
+      <!-- Card 4 -->
+      <a class="card card-4" href="https://online-tie-books-primary.netlify.app/primary-eng-lesson-plan/" target="_blank" rel="noopener noreferrer">
+        <span class="card-num">IV</span>
+        <span class="card-tag">LESSON PLAN</span>
+        <h2 class="card-title">PRIMARY SCHOOL - ENGLISH MEDIUM</h2>
+        <p class="card-desc">English-medium lesson plans for primary educators, fostering language acquisition and comprehension from an early age.</p>
+        <span class="card-cta">
+          Open Application
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </span>
+      </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="site-footer">
+      Academic Resource Centre
+    </div>
+
+  </div>
+
+</body>
+</html>

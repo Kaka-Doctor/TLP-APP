@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "462392787054",
+    "project_id": "teacher-s-lesson-plan-f0dfd",
+    "storage_bucket": "teacher-s-lesson-plan-f0dfd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:462392787054:android:6a1f91dabf88681069267f",
+        "android_client_info": {
+          "package_name": "teachers.lessonplan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWkASVPDpjvg1PHa9g7V9vKuhaUnGHpEc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

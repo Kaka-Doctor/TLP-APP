@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+keystore.properties
+*.jks
+*.keystore
+
+# Generated at build time by the syncContent task (source lives in /config and /images)
+/app/src/main/assets/config/
+/app/src/main/assets/images/

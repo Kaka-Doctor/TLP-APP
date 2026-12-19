@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.TeachersLessonPlan" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="colorSurface">@color/card</item>
+        <item name="colorOnSurface">@color/foreground</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/muted</item>
+        <item name="colorOutline">@color/border</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorSurfaceContainerLow">#F8FBFF</item>
+        <item name="colorSurfaceContainer">#F2F8FD</item>
+        <item name="colorSurfaceContainerHigh">#E8F3FB</item>
+        <item name="colorSurfaceContainerHighest">#DDEBF7</item>
+        <item name="android:colorBackground">@color/cream</item>
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/bottom_nav_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="materialButtonStyle">@style/Widget.TeachersLessonPlan.Button</item>
+        <item name="ribbonStart">@color/ribbon_start</item>
+        <item name="ribbonEnd">@color/ribbon_end</item>
+        <item name="onRibbon">@color/on_ribbon</item>
+        <item name="bottomNavBg">@color/bottom_nav_bg</item>
+        <item name="bottomNavSelected">@color/bottom_nav_selected</item>
+        <item name="bottomNavUnselected">@color/bottom_nav_unselected</item>
+    </style>
+
+    <style name="Theme.TeachersLessonPlan.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
+        <item name="postSplashScreenTheme">@style/Theme.TeachersLessonPlan</item>
+    </style>
+
+    <style name="Widget.TeachersLessonPlan.Button" parent="Widget.Material3.Button">
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.TeachersLessonPlan.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.TeachersLessonPlan.Toolbar.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.TeachersLessonPlan.Tile" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="cardElevation">1dp</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- ==================================================================
+         Selectable colour themes (applied at runtime with applyStyle).
+         Default: Sky (the bluish colour of the original bottom menu).
+         ================================================================== -->
+
+    <style name="ThemeOverlay.TeachersLessonPlan.Sky" parent="">
+        <item name="colorPrimary">#1E88E5</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D6EBFF</item>
+        <item name="colorOnPrimaryContainer">#0A2E52</item>
+        <item name="colorSecondary">#1E88E5</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#D6EBFF</item>
+        <item name="colorOnSecondaryContainer">#102A3C</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#102A3C</item>
+        <item name="colorSurfaceVariant">#E6F2FB</item>
+        <item name="colorOnSurfaceVariant">#56707F</item>
+        <item name="colorOutline">#C9DCEB</item>
+        <item name="colorSurfaceContainerLow">#F8FBFF</item>
+        <item name="colorSurfaceContainer">#F2F8FD</item>
+        <item name="colorSurfaceContainerHigh">#E8F3FB</item>
+        <item name="colorSurfaceContainerHighest">#DDEBF7</item>
+        <item name="android:colorBackground">#F2F8FD</item>
+        <item name="android:windowBackground">#F2F8FD</item>
+        <item name="android:navigationBarColor">#8FD7F1</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="ribbonStart">#42A5F5</item>
+        <item name="ribbonEnd">#1E88E5</item>
+        <item name="onRibbon">#FFFFFF</item>
+        <item name="bottomNavBg">#8FD7F1</item>
+        <item name="bottomNavSelected">#0D47A1</item>
+        <item name="bottomNavUnselected">#263238</item>
+    </style>
+
+    <style name="ThemeOverlay.TeachersLessonPlan.Green" parent="">
+        <item name="colorPrimary">#2E6B4A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DCEFE2</item>
+        <item name="colorOnPrimaryContainer">#102A1B</item>
+        <item name="colorSecondary">#5B7566</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E4F0E7</item>
+        <item name="colorOnSecondaryContainer">#1B2E22</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#1B2E22</item>
+        <item name="colorSurfaceVariant">#E9F2EB</item>
+        <item name="colorOnSurfaceVariant">#5C6E62</item>
+        <item name="colorOutline">#D2E2D6</item>
+        <item name="colorSurfaceContainerLow">#F8FBF8</item>
+        <item name="colorSurfaceContainer">#F2F8F3</item>
+        <item name="colorSurfaceContainerHigh">#E8F1EA</item>
+        <item name="colorSurfaceContainerHighest">#DEEAE1</item>
+        <item name="android:colorBackground">#F3F8F3</item>
+        <item name="android:windowBackground">#F3F8F3</item>
+        <item name="android:navigationBarColor">#D9F0DF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="ribbonStart">#43A047</item>
+        <item name="ribbonEnd">#2E7D32</item>
+        <item name="onRibbon">#FFFFFF</item>
+        <item name="bottomNavBg">#D9F0DF</item>
+        <item name="bottomNavSelected">#14532D</item>
+        <item name="bottomNavUnselected">#2D3B33</item>
+    </style>
+
+    <style name="ThemeOverlay.TeachersLessonPlan.Rose" parent="">
+        <item name="colorPrimary">#A6433C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#F7DEDA</item>
+        <item name="colorOnPrimaryContainer">#3B1512</item>
+        <item name="colorSecondary">#7A605E</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#F6E7E5</item>
+        <item name="colorOnSecondaryContainer">#35211F</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#35211F</item>
+        <item name="colorSurfaceVariant">#F7E9E7</item>
+        <item name="colorOnSurfaceVariant">#7A605E</item>
+        <item name="colorOutline">#EBD5D2</item>
+        <item name="colorSurfaceContainerLow">#FEF9F8</item>
+        <item name="colorSurfaceContainer">#FCF4F3</item>
+        <item name="colorSurfaceContainerHigh">#F6E9E7</item>
+        <item name="colorSurfaceContainerHighest">#F0E0DE</item>
+        <item name="android:colorBackground">#FCF4F3</item>
+        <item name="android:windowBackground">#FCF4F3</item>
+        <item name="android:navigationBarColor">#F7DEDA</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="ribbonStart">#D26B64</item>
+        <item name="ribbonEnd">#A6433C</item>
+        <item name="onRibbon">#FFFFFF</item>
+        <item name="bottomNavBg">#F7DEDA</item>
+        <item name="bottomNavSelected">#7B1F1A</item>
+        <item name="bottomNavUnselected">#4A2E2C</item>
+    </style>
+
+    <style name="ThemeOverlay.TeachersLessonPlan.Dark" parent="">
+        <item name="colorPrimary">#A8C7FA</item>
+        <item name="colorOnPrimary">#062E6F</item>
+        <item name="colorPrimaryContainer">#0842A0</item>
+        <item name="colorOnPrimaryContainer">#D3E3FD</item>
+        <item name="colorSecondary">#BFC6DC</item>
+        <item name="colorOnSecondary">#293042</item>
+        <item name="colorSecondaryContainer">#3F4759</item>
+        <item name="colorOnSecondaryContainer">#DBE2F9</item>
+        <item name="colorSurface">#1B1B1F</item>
+        <item name="colorOnSurface">#E3E2E6</item>
+        <item name="colorSurfaceVariant">#44464F</item>
+        <item name="colorOnSurfaceVariant">#C4C6D0</item>
+        <item name="colorOutline">#8E9099</item>
+        <item name="colorSurfaceContainerLow">#17171A</item>
+        <item name="colorSurfaceContainer">#1B1B1F</item>
+        <item name="colorSurfaceContainerHigh">#23232A</item>
+        <item name="colorSurfaceContainerHighest">#2B2B33</item>
+        <item name="android:colorBackground">#121316</item>
+        <item name="android:windowBackground">#121316</item>
+        <item name="android:navigationBarColor">#121316</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="ribbonStart">#1F2A3D</item>
+        <item name="ribbonEnd">#18202E</item>
+        <item name="onRibbon">#EAF2FF</item>
+        <item name="bottomNavBg">#1B1B1F</item>
+        <item name="bottomNavSelected">#A8C7FA</item>
+        <item name="bottomNavUnselected">#C4C6D0</item>
+    </style>
+</resources>

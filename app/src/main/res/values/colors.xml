@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#ACD6EB</color>
+    <color name="splash_background">#ACD6EB</color>
+
+    <!-- Default "Sky" palette (the bluish colour of the original app). -->
+    <color name="cream">#F2F8FD</color>
+    <color name="foreground">#102A3C</color>
+    <color name="card">#FFFFFF</color>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_container">#D6EBFF</color>
+    <color name="on_primary_container">#0A2E52</color>
+    <color name="secondary">#1E88E5</color>
+    <color name="muted">#56707F</color>
+    <color name="border">#C9DCEB</color>
+    <color name="secondary_container">#D6EBFF</color>
+    <color name="on_secondary_container">#102A3C</color>
+    <color name="surface_variant">#E6F2FB</color>
+    <color name="error">#B3261E</color>
+    <color name="ribbon_start">#42A5F5</color>
+    <color name="ribbon_end">#1E88E5</color>
+    <color name="on_ribbon">#FFFFFF</color>
+    <color name="bottom_nav_bg">#8FD7F1</color>
+    <color name="bottom_nav_selected">#0D47A1</color>
+    <color name="bottom_nav_unselected">#263238</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black_50">#80000000</color>
+
+    <!-- Theme swatches shown in Settings (primary + page background per theme). -->
+    <color name="swatch_sky">#1E88E5</color>
+    <color name="swatch_sky_bg">#8FD7F1</color>
+    <color name="swatch_green">#2E6B4A</color>
+    <color name="swatch_green_bg">#D9F0DF</color>
+    <color name="swatch_rose">#A6433C</color>
+    <color name="swatch_rose_bg">#F7DEDA</color>
+    <color name="swatch_dark">#A8C7FA</color>
+    <color name="swatch_dark_bg">#121316</color>
+</resources>

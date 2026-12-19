@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "configVersion": 2,
+  "appName": "TEACHER'S LESSON PLAN",
+  "shareSubject": "I recommend you this app",
+  "shareText": "💥 𝗟𝗲𝘀𝘀𝗼𝗻 𝗣𝗹𝗮𝗻 𝘇𝗼𝘁𝗲 𝗻𝗶 𝗯𝘂𝗿𝗲 💯✅ \n\n⬇ 𝗣𝗮𝗸𝘂𝗮 𝗔𝗽𝗽 𝘆𝗮𝗸𝗼 ya 𝗟𝗲𝘀𝘀𝗼𝗻 𝗣𝗹𝗮𝗻 𝗵𝗮𝗽𝗮 👇\nhttps://play.google.com/store/apps/details?id=teachers.lessonplan\n🍎💻 𝗞𝘄𝗮 𝘄𝗮𝘁𝘂𝗺𝗶𝗮𝗷𝗶 𝘄𝗮 𝗶𝗣𝗵𝗼𝗻𝗲 𝗻𝗮 𝗗𝗲𝘀𝗸𝘁𝗼𝗽, 𝗯𝗼𝗻𝘆𝗲𝘇𝗮 𝗵𝗮𝗽𝗮 👇\nhttps://online-tie-books-primary.netlify.app/#lessonplans\n\nBIDHAA ZINAZOUZWA KWENYE APP YETU NI:\n📚 𝙎𝙘𝙝𝙚𝙢𝙚𝙨 (𝙈𝙖𝙖𝙯𝙞𝙢𝙞𝙤) 𝙮𝙖 𝙢𝙖𝙨𝙤𝙢𝙤 𝙮𝙤𝙩𝙚 𝙋𝙧𝙞𝙢𝙖𝙧𝙮 & 𝙎𝙚𝙘𝙤𝙣𝙙𝙖𝙧𝙮 𝙏𝙖𝙣𝙯𝙖𝙣𝙞𝙖 🇹🇿 👇\nhttps://harakapay.netlify.app/schemes-form-one (@ 1,500 TZS).\n\n📒 𝙇𝙤𝙜𝙗𝙤𝙤𝙠 (𝙎𝙝𝙖𝙟𝙖𝙧𝙖) 𝙯𝙖 𝙢𝙖𝙨𝙤𝙢𝙤 𝙮𝙤𝙩𝙚 𝙋𝙧𝙞𝙢𝙖𝙧𝙮 & 𝙎𝙚𝙘𝙤𝙣𝙙𝙖𝙧𝙮 𝙏𝙖𝙣𝙯𝙖𝙣𝙞𝙖 🇹🇿 👇\nhttps://harakapay.netlify.app/logbooks-secondary (@ 1,500 TZS).\n\n📚 𝙉𝙤𝙩𝙚𝙨 (𝙉𝙪𝙠𝙪𝙪) 𝙯𝙖 𝙢𝙖𝙨𝙤𝙢𝙤 𝙮𝙤𝙩𝙚 𝙋𝙧𝙞𝙢𝙖𝙧𝙮 & 𝙎𝙚𝙘𝙤𝙣𝙙𝙖𝙧𝙮 𝙏𝙖𝙣𝙯𝙖𝙣𝙞𝙖 🇹🇿 👇\nhttps://harakapay.netlify.app/notes-secondary (@ 1,500 TZS).",
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=teachers.lessonplan",
+  "splash": {
+    "durationMs": 2000,
+    "background": "#ACD6EC"
+  },
+  "home": "home_free",
+  "bottomMenu": [
+    {
+      "label": "HOME",
+      "icon": "mb_it1306598",
+      "action": "section",
+      "section": "home_free"
+    },
+    {
+      "label": "TIE BOOKS",
+      "icon": "mb_it1306600",
+      "action": "section",
+      "section": "tie_books"
+    }
+  ],
+  "sections": {
+    "home_free": {
+      "title": "Home",
+      "type": "cards",
+      "bannerImage": "cardmain_8151324",
+      "bannerTitle": "📚 📖 Teacher's Lesson Plan 📝 💡 ",
+      "bannerColor": "#5E7C8B",
+      "description": "Bonyeza eneo unalohitaji kwa ajili ya kujitengenezea Andalio lako (Lesson Plan) kwa wepesi na haraka  🇹🇿",
+      "columns": 2,
+      "nativeAd": false,
+      "items": [
+        {
+          "title": "PRIMARY 🇺🇸 ",
+          "subtitle": "English Medium",
+          "image": "opt_17955213",
+          "action": "url",
+          "url": "https://online-tie-books-primary.netlify.app/primary-eng-lesson-plan/",
+          "rewardKey": "lp_primary_eng",
+          "popup": false
+        },
+        {
+          "title": "PRIMARY 🇹🇿 ",
+          "subtitle": "Swahili Medium",
+          "image": "opt_17955214",
+          "action": "url",
+          "url": "https://online-tie-books-primary.netlify.app/primary-swa-lesson-plan/",
+          "rewardKey": "lp_primary_swa",
+          "popup": false
+        },
+        {
+          "title": "SECONDARY 🇺🇸 ",
+          "subtitle": "New Format (ENG)",
+          "image": "opt_17955215",
+          "action": "url",
+          "url": "https://online-tie-books-primary.netlify.app/sec-new-eng/",
+          "rewardKey": "lp_secondary_new_eng",
+          "popup": false
+        },
+        {
+          "title": "SEKONDARI 🇹🇿 ",
+          "subtitle": "Mtaala Mpya (SWA)",
+          "image": "opt_17955216",
+          "action": "url",
+          "url": "https://online-tie-books-primary.netlify.app/sec-new-swa/",
+          "rewardKey": "lp_secondary_new_swa",
+          "popup": false
+        },
+        {
+          "title": "SECONDARY 🇺🇸 🇹🇿 ",
+          "subtitle": "Old Format",
+          "image": "opt_17955217",
+          "action": "url",
+          "url": "https://online-tie-books-primary.netlify.app/sec-old-all/",
+          "rewardKey": "lp_secondary_old",
+          "popup": false
+        },
+        {
+          "title": "Kutengeneza",
+          "subtitle": "Lesson Plan Yako",
+          "image": "opt_17955223",
+          "action": "section",
+          "section": "video_lesson_plan",
+          "popup": false
+        },
+        {
+          "title": "BUY SCHEMES",
+          "subtitle": "2027 - 2028",
+          "image": "opt_17955220",
+          "action": "section",
+          "section": "schemes_of_work",
+          "popup": false
+        },
+        {
+          "title": "BUY LOG-BOOKS",
+          "subtitle": "2027 - 2028",
+          "image": "opt_18183989",
+          "action": "section",
+          "section": "log_books",
+          "popup": false
+        },
+        {
+          "title": "BUY NOTES",
+          "subtitle": "Primary & Secondary",
+          "image": "opt_18190772",
+          "action": "section",
+          "section": "lesson_notes",
+          "popup": false
+        },
+        {
+          "title": "Download Maarifa Zaidi",
+          "subtitle": "Biashara na Afya",
+          "image": "opt_17955224",
+          "action": "section",
+          "section": "download_maarifa",
+          "popup": false
+        },
+        {
+          "title": "Download Games",
+          "subtitle": "From Tz & USA",
+          "image": "opt_17955221",
+          "action": "section",
+          "section": "download_games",
+          "popup": false
+        },
+        {
+          "title": "Download Movies",
+          "subtitle": "Zimetafsiriwa -DJ Mack",
+          "image": "opt_17955222",
+          "action": "section",
+          "section": "download_movies",
+          "popup": false
+        },
+        {
+          "title": "Like our Page",
+          "subtitle": "On Facebook ",
+          "image": "opt_17955227",
+          "action": "section",
+          "section": "facebook",
+          "popup": true
+        },
+        {
+          "title": "Follow our Page",
+          "subtitle": "On Instagram",
+          "image": "opt_17955228",
+          "action": "url",
+          "url": "https://www.instagram.com/teachers_lesson_plan?igsh=eHpoaWh2aGFmZWln",
+          "popup": false
+        }
+      ]
+    },
+    "tie_books": {
+      "title": "TIE BOOKS",
+      "type": "cards",
+      "bannerImage": "cardmain_8185696",
+      "bannerTitle": "",
+      "description": "",
+      "columns": 1,
+      "nativeAd": true,
+      "items": [
+        {
+          "title": "PRIMARY - TIE BOOKS",
+          "subtitle": "Soma Vitabu vyote",
+          "action": "url",
+          "url": "https://online-tie-books-primary.netlify.app/#classes",
+          "popup": false
+        },
+        {
+          "title": "SECONDARY - TIE BOOKS",
+          "subtitle": "Soma Vitabu Vyote",
+          "action": "url",
+          "url": "https://online-tie-books-primary.netlify.app/#secondary",
+          "popup": false
+        }
+      ],
+      "nativeAdPosition": "bottom"
+    },
+    "schemes_of_work": {
+      "title": "SCHEMES OF WORK",
+      "type": "cards",
+      "bannerImage": "",
+      "bannerTitle": "",
+      "description": "",
+      "columns": 1,
+      "nativeAd": true,
+      "nativeAdPosition": "bottom",
+      "items": [
+        {
+          "title": "Primary School Schemes",
+          "subtitle": "Pre-School (Awali) - Std Six (6)",
+          "image": "opt_17804625",
+          "action": "url",
+          "url": "https://harakapay.netlify.app/schemes-standard-one",
+          "popup": true
+        },
+        {
+          "title": "Secondary School Schemes ",
+          "subtitle": "Form One - Form Six",
+          "image": "opt_17804627",
+          "action": "url",
+          "url": "https://harakapay.netlify.app/schemes-form-one",
+          "popup": true
+        }
+      ]
+    },
+    "log_books": {
+      "title": "LOG BOOKS",
+      "type": "cards",
+      "bannerImage": "",
+      "bannerTitle": "",
+      "description": "",
+      "columns": 1,
+      "nativeAd": true,
+      "nativeAdPosition": "bottom",
+      "items": [
+        {
+          "title": "PRIMARY LOG-BOOKS",
+          "subtitle": "Pre-school (Awali) - Std Six (6)",
+          "image": "opt_18183987",
+          "action": "url",
+          "url": "https://harakapay.netlify.app/logbooks-primary",
+          "popup": true
+        },
+        {
+          "title": "SECONDARY LOG-BOOKS",
+          "subtitle": "Form One - Form Six",
+          "image": "opt_18183988",
+          "action": "url",
+          "url": "https://harakapay.netlify.app/logbooks-secondary",
+          "popup": true
+        }
+      ]
+    },
+    "lesson_notes": {
+      "title": "LESSON NOTES",
+      "type": "cards",
+      "bannerImage": "",
+      "bannerTitle": "",
+      "description": "",
+      "columns": 1,
+      "nativeAd": true,
+      "nativeAdPosition": "bottom",
+      "items": [
+        {
+          "title": "PRIMARY LESSON NOTES",
+          "subtitle": "Pre-Primary - Class 6",
+          "image": "opt_18190770",
+          "action": "url",
+          "url": "https://harakapay.netlify.app/notes-primary",
+          "popup": true
+        },
+        {
+          "title": "SECONDARY LESSON NOTES",
+          "subtitle": "Form 1 - Form 6",
+          "image": "opt_18190771",
+          "action": "url",
+          "url": "https://harakapay.netlify.app/notes-secondary",
+          "popup": true
+        }
+      ]
+    },
+    "download_movies": {
+      "title": "Download Movies",
+      "type": "cards",
+      "bannerImage": "",
+      "bannerTitle": "",
+      "description": "",
+      "columns": 1,
+      "nativeAd": true,
+      "nativeAdPosition": "bottom",
+      "items": [
+        {
+          "title": "Killer Whale 2026",
+          "subtitle": "Imetafsiriwa na DJ Mack",
+          "image": "opt_17902442",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ7YED7RVR",
+          "popup": false
+        },
+        {
+          "title": "The Internship 2026",
+          "subtitle": "Imetafsiriwa na  DJ Mack",
+          "image": "opt_17902443",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ86TX9E8G",
+          "popup": false
+        },
+        {
+          "title": "The R.I.P 2026",
+          "subtitle": "Imetafsiriwa na DJ Mack",
+          "image": "opt_17902444",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8C3BOMB7",
+          "popup": false
+        },
+        {
+          "title": "Misdirection 2026",
+          "subtitle": "Imetafsiriwa na DJ Mack",
+          "image": "opt_17902445",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8EOMU8AY",
+          "popup": false
+        },
+        {
+          "title": "Shelter 2026",
+          "subtitle": "Imetafsiriwa na DJ Mack",
+          "image": "opt_17902446",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8G2OIMWS",
+          "popup": false
+        },
+        {
+          "title": "Return to Silent Hill 2026",
+          "subtitle": "Imetafsiriwa na DJ Mack",
+          "image": "opt_17902447",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8GLPYDLM",
+          "popup": false
+        },
+        {
+          "title": "Owl Hunt Storm 2026",
+          "subtitle": "Imetafsiriwa na DJ Mack",
+          "image": "opt_17902448",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8HSGL9TC",
+          "popup": false
+        },
+        {
+          "title": "Lazarus the Awakening 2026",
+          "subtitle": "Imetafsiriwa na DJ Mack",
+          "image": "opt_17902449",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8HWPBBP7",
+          "popup": false
+        }
+      ]
+    },
+    "download_games": {
+      "title": "Download Games",
+      "type": "cards",
+      "bannerImage": "",
+      "bannerTitle": "",
+      "description": "",
+      "columns": 1,
+      "nativeAd": true,
+      "nativeAdPosition": "bottom",
+      "items": [
+        {
+          "title": "FTS NBC TZ",
+          "subtitle": "Timu, Mechi na Wachezaji wa Bongo",
+          "image": "opt_17902450",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8YOYNDM7",
+          "popup": false
+        },
+        {
+          "title": "PES NBC TZ",
+          "subtitle": "Wachezaji wa Bongo na Mtangazaji wa Kiswahili",
+          "image": "opt_17902452",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8YMC94W9",
+          "popup": false
+        },
+        {
+          "title": "World Bus Mod Tz",
+          "subtitle": "Mabus na Mikoa ya Tanzania",
+          "image": "opt_17902451",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ8YRUZ6CK",
+          "popup": false
+        },
+        {
+          "title": " GTA Vice City Android",
+          "subtitle": "Game linalocheza kwenye Simu yako sasa",
+          "image": "opt_17902453",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZ9O5KI8BM",
+          "popup": false
+        },
+        {
+          "title": "GTA San Andreas Android",
+          "subtitle": "Game linalocheza kwenye Simu yako.",
+          "image": "opt_17902502",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZG46W759X",
+          "popup": false
+        }
+      ]
+    },
+    "download_maarifa": {
+      "title": "Download Maarifa zaidi",
+      "type": "cards",
+      "bannerImage": "",
+      "bannerTitle": "",
+      "description": "",
+      "columns": 1,
+      "nativeAd": true,
+      "nativeAdPosition": "bottom",
+      "items": [
+        {
+          "title": "Jinsi ya Kutengeneza Pesa Forex Trading",
+          "subtitle": "Jifunze Forex Trading kwa hatua sahihi. Elewa soko, soma chati, dhibiti hatari na jenga ujuzi wa kutengeneza kipato kupitia Forex Trading kwa mwongozo wa vitendo.",
+          "image": "opt_17902454",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZA0H0VR2J",
+          "popup": false
+        },
+        {
+          "title": "Jinsi ya Kutumia ChatGPT kutengeneza Pesa",
+          "subtitle": "Geuza ChatGPT kuwa chanzo cha kipato. Jifunze mbinu za vitendo za kutumia ChatGPT kupata wateja, kuuza huduma na kujenga vyanzo vya mapato kwa kutumia AI.",
+          "image": "opt_17902455",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZA0KMR94A",
+          "popup": false
+        },
+        {
+          "title": "Siri za Nguvu za Kiume",
+          "subtitle": "💪 Boresha na Rudisha Uwezo wako kwenye Tendo. Jifunze ukweli kuhusu nguvu za kiume, lishe, mazoezi na mbinu za kuboresha afya ya mwanaume kwa mwongozo rahisi na wenye maarifa.",
+          "image": "opt_17902456",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZA0NTW81J",
+          "popup": false
+        },
+        {
+          "title": "Siri za Kupunguza Uzito na Tumbo",
+          "subtitle": "🔥 Punguza uzito kwa njia sahihi, si kwa kubahatisha. Jifunze siri za lishe, mazoezi na mbinu zinazokusaidia kupunguza tumbo na kuboresha afya yako. Anza safari yako leo!",
+          "image": "opt_17902457",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZA0Q9D5TQ",
+          "popup": false
+        },
+        {
+          "title": "Jinsi ya Kurusha Matangazo Mtandaoni",
+          "subtitle": "Jifunze kurusha matangazo yanayoleta matokeo. Mwongozo wa vitendo wa kutumia Instagram Ads, Facebook Ads na TikTok Ads kupata wateja, kuongeza mauzo na kukuza biashara yako.",
+          "image": "opt_17902458",
+          "action": "url",
+          "url": "https://harakapay.net/pay/PLMQZA0H76JJ1",
+          "popup": false
+        }
+      ]
+    },
+    "video_lesson_plan": {
+      "title": "How to Create A Lesson Plan",
+      "type": "html",
+      "htmlFile": "video_lesson_plan.html"
+    },
+    "subject_codes": {
+      "title": "SECONDARY Subject Codes",
+      "type": "url",
+      "url": "https://all-subject-codes-tanzania.netlify.app/"
+    },
+    "facebook": {
+      "title": "Like our Page",
+      "type": "url",
+      "url": "https://www.facebook.com/profile.php?id=61585710075643&mibextid=rS40aB7S9Ucbxw6v"
+    },
+    "instagram": {
+      "title": "Follow our Page",
+      "type": "url",
+      "url": "https://www.instagram.com/teachers_lesson_plan?igsh=eHpoaWh2aGFmZWln"
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "type": "url",
+      "url": "https://wa.me/255756161551"
+    },
+    "website": {
+      "title": "Our Website",
+      "type": "url",
+      "url": "https://kaka-doctor.github.io/teachers-lesson-plan-tz/"
+    },
+    "teacher_tools": {
+      "title": "Teacher's Tools",
+      "type": "html",
+      "htmlFile": "teacher_tools.html"
+    },
+    "remove_payments": {
+      "title": "Remove Payments",
+      "type": "html",
+      "htmlFile": "remove_payments.html"
+    },
+    "play_games": {
+      "title": "Play Games",
+      "type": "html",
+      "htmlFile": "play_games.html"
+    },
+    "tangaza_nasi": {
+      "title": "Tangaza Nasi",
+      "type": "html",
+      "htmlFile": "tangaza_nasi.html"
+    },
+    "matangazo": {
+      "title": "Matangazo",
+      "type": "html",
+      "htmlFile": "matangazo.html"
+    },
+    "f1t1_tie": {
+      "title": "Form One - Bible Knowledge",
+      "type": "html",
+      "htmlFile": "f1t1_tie.html"
+    },
+    "all_lesson_plans": {
+      "title": "All Lesson Plans",
+      "type": "html",
+      "htmlFile": "all_lesson_plans.html"
+    }
+  }
+}

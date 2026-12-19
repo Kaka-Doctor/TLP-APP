@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="ribbonStart" format="color" />
+    <attr name="ribbonEnd" format="color" />
+    <attr name="onRibbon" format="color" />
+    <attr name="bottomNavBg" format="color" />
+    <attr name="bottomNavSelected" format="color" />
+    <attr name="bottomNavUnselected" format="color" />
+</resources>

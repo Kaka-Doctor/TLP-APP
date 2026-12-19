@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Download</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            color: #333;
+        }
+
+        .card {
+            background: #fff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 25px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            max-height: 98vh; 
+            overflow-y: auto; 
+        }
+
+        .card::-webkit-scrollbar { display: none; }
+
+        .header-icon {
+            font-size: 2.5rem;
+            color: #25D366;
+            margin-bottom: 5px;
+        }
+
+        .payment-box {
+            background-color: #f0f4f8;
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .payment-box h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin: 5px 0;
+            letter-spacing: 1px;
+        }
+
+        .payment-box p {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .amount {
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .instructions {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .lang-block {
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #555;
+            padding-left: 12px;
+            border-left: 3px solid #25D366;
+        }
+
+        .lang-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Helper class for bolding steps */
+        .step-highlight {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Button Container */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, opacity 0.2s;
+            width: 100%;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .playstore-btn {
+            background-color: #333;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        
+        /* Small separator line between languages */
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 15px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header-icon">
+            <i class="fas fa-mobile-alt"></i>
+        </div>
+        
+        <!-- Updated to show the actual number -->
+        <div class="payment-box">
+            <p style="font-size: 1.0rem; margin-bottom: 5px; color: #000000;">ONDOA MALIPO KABISA KWA BEI NAFUU</p>
+            <span class="amount">Tsh. 20,000/=</span>
+        </div>
+
+        <div class="instructions">
+            
+            <!-- SWAHILI SECTION -->
+            <div class="lang-block">
+                <span class="lang-label">Kiswahili</span>
+                <strong>ILI KUONDOA bei ya kutengeneza kila Andalio</strong> fanya mambo yafuatayo:<br><br>
+                
+                <span class="step-highlight">Hatua 1:</span> Pakua App yetu Google PlayStore (Kitufe cheusi hapo chini).<br>
+                <span class="step-highlight">Hatua 2:</span> Jiandikishe kwenye App yetu kupitia barua pepe yako.<br>
+                <span class="step-highlight">Hatua 3:</span> Tumia  majina yako matatu unapojisajili kwenye App yetu.<br>
+                <span class="step-highlight">Hatua 4:</span> Lipia <strong>Tsh. 20,000/=</strong> tu kwa <a href="https://harakapay.net/pay/HPMRLUS8EC"><strong>kubonyeza Hapa</strong></a>.<br>
+                <span class="step-highlight">Hatua 5:</span> Kama umefanya malipo na hujapata huduma, wasiliana nasi kwa WhatsApp (Bonyeza Kitufe cha kijani hapo chini). <br><br>
+                
+                <em>Tafadhali subiri, utathibitishwa ndani ya saa 24-48.</em> 🙏
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ENGLISH SECTION -->
+            <div class="lang-block" style="border-left-color: #3498db;">
+                <span class="lang-label">English</span>
+                <strong>TO REMOVE payment for creating every single lesson plan</strong> please do the following:<br><br>
+                
+                <span class="step-highlight">Step 1:</span> Download our App from Google PlayStore (Black button below).<br>
+                <span class="step-highlight">Step 2:</span> Register on our App using your email.<br>
+                <span class="step-highlight">Step 3:</span> Use any three names of your own while registering in our App.<br>
+                <span class="step-highlight">Step 4:</span> Pay <strong>Tsh. 20,000/=</strong> only by <a href="https://harakapay.net/pay/HPMRLUS8EC"><strong>clicking here</strong></a>.<br>
+                <span class="step-highlight">Step 5:</span> If you have made the payments and you didn't  get any service, communicate with us through WhatsApp (click the Green button below).<br><br>
+                
+                <em>Please wait, you will be verified within 24-48 hours.</em> 🙏
+            </div>
+        </div>
+
+        <!-- BUTTONS (Shared for both languages) -->
+        <div class="btn-group">
+            <!-- Download Button -->
+            <a href="https://play.google.com/store/apps/details?id=teacherslessonplan.planpro" target="_blank" class="btn playstore-btn">
+                <i class="fab fa-google-play"></i> 
+                <span>Download App</span>
+            </a>
+
+            <!-- WhatsApp Button -->
+            <a href="https://wa.me/255797062863" class="btn whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> 
+                <span>Verify Payment</span>
+            </a>
+        </div>
+
+        <p class="footer-note">Karibu tukuhudumie / Welcome, let us serve you</p>
+    </div>
+
+</body>
+</html>

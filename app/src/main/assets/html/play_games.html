@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muda wa Mapumziko — Mwalimu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#eaf6ff;
+    --bg-2:#cfe9f9;
+    --chalk:#1f3b4d;
+    --chalk-dim:#4d6f80;
+    --yellow:#f2cb57;
+    --pink:#e8748a;
+    --cyan:#57bdb2;
+    --orange:#e8935a;
+    --wood:#7a5230;
+    --wood-dark:#573a20;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 18% 8%, rgba(255,255,255,0.6), transparent 42%),
+      radial-gradient(ellipse at 85% 75%, rgba(255,255,255,0.4), transparent 45%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    font-family:'Quicksand', sans-serif;
+    color:var(--chalk);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:52px 20px 0;
+  }
+
+  .stage{ width:100%; max-width:440px; text-align:center; }
+
+  .bell{
+    width:60px;
+    height:60px;
+    margin:0 auto 10px;
+    transform-origin:50% 8%;
+    animation:swing 1.1s ease-in-out 0.2s 1;
+  }
+  @keyframes swing{
+    0%{ transform:rotate(0deg); }
+    20%{ transform:rotate(14deg); }
+    45%{ transform:rotate(-11deg); }
+    65%{ transform:rotate(6deg); }
+    85%{ transform:rotate(-3deg); }
+    100%{ transform:rotate(0deg); }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bell{ animation:none; }
+  }
+
+  h1{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:clamp(2.3rem, 8vw, 3rem);
+    margin:0 0 8px;
+    color:var(--chalk);
+  }
+
+  .subhead{
+    font-size:1.02rem;
+    color:var(--chalk-dim);
+    line-height:1.55;
+    margin:0 0 34px;
+  }
+
+  .notes{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .notes li{ margin:0; }
+
+  .note{
+    position:relative;
+    display:block;
+    text-decoration:none;
+    border:2px dashed var(--note-color);
+    border-radius:10px;
+    padding:16px 18px 14px;
+    background:rgba(255,255,255,0.55);
+    transform:rotate(var(--tilt));
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .note:hover{
+    transform:rotate(0deg) translateY(-3px);
+    background:rgba(255,255,255,0.85);
+  }
+  .note:focus-visible{
+    transform:rotate(0deg) translateY(-3px);
+    outline:2px solid var(--chalk);
+    outline-offset:3px;
+  }
+
+  .pin{
+    position:absolute;
+    top:-9px;
+    left:50%;
+    transform:translateX(-50%);
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--note-color);
+    box-shadow:0 2px 3px rgba(0,0,0,0.35);
+  }
+
+  .note-title{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:1.5rem;
+    line-height:1.1;
+    color:var(--chalk);
+    display:block;
+  }
+
+  .note-tag{
+    font-size:0.85rem;
+    color:var(--chalk-dim);
+    display:block;
+    margin-top:3px;
+  }
+
+  .footnote{
+    margin:34px auto 0;
+    max-width:320px;
+    font-size:0.88rem;
+    color:var(--chalk-dim);
+  }
+
+  .ledge{
+    margin-top:26px;
+    width:100%;
+    height:24px;
+    background:linear-gradient(180deg, var(--wood), var(--wood-dark));
+    box-shadow:0 -3px 6px rgba(0,0,0,0.25) inset;
+  }
+</style>
+</head>
+<body>
+
+  <div class="stage">
+    <svg class="bell" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M32 6c-1.7 0-3 1.3-3 3v2.3C21.6 12.7 16 19.2 16 27v11l-5 7h42l-5-7V27c0-7.8-5.6-14.3-13-15.7V9c0-1.7-1.3-3-3-3z" stroke="#1f3b4d" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="3 2"/>
+      <path d="M26 46a6 6 0 0 0 12 0" stroke="#1f3b4d" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 2"/>
+    </svg>
+
+    <h1>Mwalimu, umechoka?</h1>
+    <p class="subhead">Kengele ya mapumziko imelia 🔔<br>Jipumzishe kidogo na moja ya michezo hii:</p>
+
+    <ul class="notes">
+      <li>
+        <a class="note" style="--note-color:var(--yellow); --tilt:-1.4deg;" href="https://ubg911.gitlab.io/subway-surfers-winter-holiday/">
+          <span class="pin"></span>
+          <span class="note-title">Subway Surfers — Winter Holiday</span>
+          <span class="note-tag">Teleza kwenye theluji ❄️</span>
+        </a>
+      </li>
+      <li>
+        <a class="note" style="--note-color:var(--pink); --tilt:1.1deg;" href="https://ubg98.github.io/SubwaySurfers/">
+          <span class="pin"></span>
+          <span class="note-title">Subway Surfers — Vegas Queens</span>
+          <span class="note-tag">Mbio za taa za jiji 🎰</span>
+        </a>
+      </li>
+      <li>
+        <a class="note" style="--note-color:var(--cyan); --tilt:-0.9deg;" href="https://ubg911.gitlab.io/subway-surf-tokyo/">
+          <span class="pin"></span>
+          <span class="note-title">Subway Surfers — Tokyo Tour</span>
+          <span class="note-tag">Safari ya haraka Tokyo 🗼</span>
+        </a>
+      </li>
+      <li>
+        <a class="note" style="--note-color:var(--orange); --tilt:1.4deg;" href="https://ubg911.gitlab.io/temple-runner-holi-festival/">
+          <span class="pin"></span>
+          <span class="note-title">Temple Run 🏃</span>
+          <span class="note-tag">Kimbia kutoka msituni</span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="footnote">👉 Haichukui nafasi yoyote kwenye simu yako — cheza moja kwa moja hapa.</p>
+  </div>
+
+  <div class="ledge"></div>
+
+</body>
+</html>

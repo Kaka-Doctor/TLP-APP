@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TEACHER\'S LESSON PLAN</string>
+    <string name="app_title">TEACHER\'S LESSON PLAN</string>
+    <string name="home">Home</string>
+    <string name="share">Share</string>
+    <string name="share_chooser">Share via</string>
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="share_failed">Could not share</string>
+    <string name="play_store_link_text">https://play.google.com/store/apps/details?id=teachers.lessonplan</string>
+    <string name="loading">Loading…</string>
+    <string name="section_missing">Content is not available. Please check your connection or refresh the app.</string>
+    <string name="open_failed">Could not open this link. Please try again.</string>
+    <string name="no_internet">No internet connection</string>
+
+    <string name="ad_label">Ad</string>
+    <string name="sponsored">Sponsored</string>
+    <string name="reward_title">Support Teacher\'s Lesson Plan</string>
+    <string name="reward_message">Watch a short video to remove ads for 30 minutes and help keep Teacher\'s Lesson Plan free for every teacher.\n\nThank you for your support!</string>
+    <string name="reward_watch">Watch Video</string>
+    <string name="reward_no_thanks">No thanks</string>
+    <string name="reward_earned">Ads removed for 30 minutes. Thank you!</string>
+    <string name="reward_unavailable">The video is not ready right now. Opening your lesson plan…</string>
+    <string name="download_saved">Saved to Downloads/Teachers Lesson Plan: %1$s</string>
+    <string name="download_saved_app">Saved: %1$s</string>
+    <string name="download_started">Download started…</string>
+    <string name="download_failed">Could not download this file</string>
+    <string name="print_preparing">Preparing PDF…</string>
+    <string name="pdf_save_failed">Could not save the PDF. Please try again.</string>
+    <string name="offline_still">Still offline. Turn on Wi-Fi or mobile data and try again.</string>
+    <string name="web_no_app">No app can open this link</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+
+    <!-- Toolbar / settings -->
+    <string name="settings">Settings</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Personalise your app</string>
+    <string name="settings_font_style">Font style</string>
+    <string name="settings_font_size">Text size</string>
+    <string name="settings_font_preview">Preview: Teacher\'s Lesson Plan</string>
+    <string name="settings_theme">App theme</string>
+    <string name="settings_theme_sub">Choose the colours you like</string>
+    <string name="settings_reset">Reset</string>
+    <string name="settings_done">Done</string>
+
+    <string name="font_default">Default</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_condensed">Condensed</string>
+    <string name="font_hand">Handwriting</string>
+
+    <string name="theme_sky">Sky</string>
+    <string name="theme_green">Green</string>
+    <string name="theme_rose">Rose</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Info sheet -->
+    <string name="info">Info</string>
+    <string name="info_title">Info</string>
+    <string name="info_subtitle">Privacy, rating and about us</string>
+    <string name="info_privacy">Privacy Policy</string>
+    <string name="info_privacy_sub">How we protect your information</string>
+    <string name="info_rate">Rate the App</string>
+    <string name="info_rate_sub">Give us a star rating on the Play Store</string>
+    <string name="info_about">About Us</string>
+    <string name="info_about_sub">About Teacher\'s Lesson Plan</string>
+    <string name="info_refresh">Refresh Content</string>
+    <string name="info_refresh_sub">Check for updated links and content</string>
+    <string name="info_version">Teacher\'s Lesson Plan %1$s</string>
+    <string name="refresh_checking">Checking for updates…</string>
+    <string name="refresh_updated">Content updated</string>
+    <string name="refresh_uptodate">Content is already up to date</string>
+    <string name="refresh_offline">No internet connection</string>
+    <string name="refresh_error">Could not check for updates. Please try again.</string>
+    <string name="rate_failed">Could not open the Play Store. Please try again.</string>
+    <string name="play_store_page">Open the Play Store page</string>
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="about_title">About Us</string>
+
+    <string name="privacy_body">Privacy Policy\nLast updated: 16 December 2026\n\n1. INFORMATION WE COLLECT\nThis app does not require an account, name, phone number or email address. We do not ask for or store any personal information that identifies you.\n\n2. YOUR SETTINGS\nThe theme, font style and text size you choose are saved only on your device. This information is not sent to anyone.\n\n3. CONTENT AND NETWORK\nThe app opens educational websites (lesson plan portals, TIE books, schemes of work, log books, notes and other resources) and downloads the latest menu configuration from our website. Like any website visit, the server you open may receive standard technical information such as your IP address and browser type. We do not collect or keep that information ourselves.\n\n4. ADVERTISEMENTS\nThe app shows advertisements through Google AdMob (banner, interstitial, app open, native and optional rewarded ads). Google and its partners may use your device\'s advertising ID to show relevant ads. You can reset or delete that identifier in your phone\'s settings: Google &gt; Ads. Rewarded ads are only shown when you choose to watch them.\n\n5. EXTERNAL LINKS AND PAYMENTS\nThe app contains links to the Play Store, WhatsApp, social media pages and other websites, including pages where learning materials are sold. When you follow a link or make a payment you use that provider\'s service under its own privacy policy and terms. We do not process or store payments inside this app.\n\n6. CHILDREN\nThe app does not intentionally collect personal information from children. The ads shown follow Google AdMob policies.\n\n7. CHANGES\nWe may update this policy when needed. The current version is always available here inside the app.\n\n8. CONTACT\nFor privacy questions, contact us through the app\'s Play Store page:\nhttps://play.google.com/store/apps/details?id=teachers.lessonplan\n\nThank you for using Teacher\'s Lesson Plan.</string>
+
+    <string name="about_body">About Us\n\nTeacher\'s Lesson Plan is a wonderful tool designed to help educators in Tanzania to create comprehensive and structured lesson plans in seconds. Simply enter your subject, topic, and class details, and the app instantly generates a detailed plan—including competencies, activities, and resources—which you can download as a Word or PDF file.\n\nInside the same app you can also read all TIE books, buy schemes of work, subject log books and lesson notes for Primary and Secondary schools, learn how to create a lesson plan, and find other useful resources for teachers.\n\nThe app was prepared with love by the ministry of Pastor Joseph Muttassa, pastor of Rhema Outreach Church - Bukoba, Tanzania, who is committed to reaching people through church ministry, evangelism and technology. He lives happily with his family: his beloved wife Diana Edwin and their beloved daughter Joana Muttassa. This family is known for love, unity and peace; they live together with a heart of service, helping one another in the ministry and welcoming guests with the love of Christ.\n\n\"Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.\" - Colossians 3:23\n\nThank you for being part of this journey.</string>
+</resources>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form One - Bible Knowledge: Chapter One</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+
+        /* TIE Header Styles */
+        .tie-header {
+            background: linear-gradient(90deg, #00adef 0%, #00b0f0 40%, #92d050 100%);
+            height: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            color: white;
+            font-style: italic;
+            font-size: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            border-bottom: 2px solid #ffffff;
+        }
+        
+        .form-one-tag {
+            background-color: #008cc2; /* Slightly darker blue for contrast */
+            padding: 5px 25px;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            font-weight: bold;
+            font-style: normal;
+            font-size: 18px;
+            box-shadow: 2px 3px 6px rgba(0,0,0,0.2);
+            position: relative;
+            top: 5px; /* Overhang effect */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tie-text {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Content Container */
+        .content-wrapper {
+            max-width: 850px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 50px 60px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+        /* Chapter Banner */
+        .chapter-header {
+            display: flex;
+            background: linear-gradient(to right, #1f6e9c, #d5e486);
+            border-radius: 6px;
+            padding: 25px 20px;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header-left {
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            width: 25%;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            line-height: 1.2;
+            border-right: 2px solid rgba(255,255,255,0.4);
+        }
+        .header-right {
+            color: #111;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            width: 75%;
+            padding-left: 10px;
+        }
+
+        /* Intro Banner */
+        .intro-header {
+            background: linear-gradient(to right, #00b0f0 0%, #92d050 25%, #ffffff 100%);
+            color: white;
+            padding: 8px 15px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            border-radius: 3px 0 0 3px;
+        }
+
+        /* Typography */
+        h3 {
+            text-decoration: underline;
+            font-size: 20px;
+            color: #222;
+            margin-top: 35px;
+            margin-bottom: 12px;
+        }
+        h4 {
+            text-decoration: underline;
+            font-size: 18px;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        p {
+            text-align: justify;
+            margin: 12px 0;
+            font-size: 17px;
+        }
+
+        /* Lists */
+        ol, ul {
+            margin: 12px 0;
+            padding-left: 30px;
+            text-align: justify;
+            font-size: 17px;
+        }
+        .custom-bullet {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        .custom-bullet li {
+            position: relative;
+            margin-bottom: 8px;
+        }
+        .custom-bullet li::before {
+            content: "➢";
+            position: absolute;
+            left: -20px;
+            color: #1f6e9c;
+            font-weight: bold;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 16px;
+        }
+        table, th, td {
+            border: 1px solid #444;
+        }
+        th, td {
+            padding: 10px 14px;
+            vertical-align: top;
+        }
+        
+        .activity-table th.blue-bg {
+            background-color: #b4c6e7;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .activity-table th.white-bg {
+            background-color: white;
+            text-align: center;
+            font-weight: normal;
+            width: 35%;
+            vertical-align: middle;
+            font-style: italic;
+        }
+
+        .classification-table th {
+            background-color: #b4c6e7;
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .classification-table td {
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Exercise Boxes */
+        .exercise-box {
+            margin: 30px 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .exercise-header {
+            background-color: #f10e6e;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 6px 16px;
+            width: fit-content;
+            border-radius: 4px 4px 0 0;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .exercise-content {
+            background-color: #fce4d6;
+            padding: 15px 25px;
+            border-left: 4px solid #f10e6e;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+        .exercise-content ol { margin: 0; }
+        .exercise-content li { margin-bottom: 5px; }
+
+        /* TIE Footer Styles */
+        .tie-footer {
+            background-color: #ffffff;
+            position: relative;
+            margin-top: 50px;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Decorative gradient line above footer */
+        .tie-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #00adef 0%, #00b0f0 40%, #92d050 100%);
+        }
+
+        /* Decorative center element replacing the number */
+        .footer-decoration {
+            position: absolute;
+            left: 50%;
+            top: -15px;
+            transform: translateX(-50%);
+            background: #ffffff;
+            border: 3px solid #00adef;
+            width: 60px;
+            height: 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+        }
+        .footer-decoration .dot {
+            width: 6px;
+            height: 6px;
+            background-color: #92d050;
+            border-radius: 50%;
+        }
+        .footer-decoration .dot.center {
+            background-color: #00adef;
+            width: 8px;
+            height: 8px;
+        }
+
+        .footer-left {
+            color: #555;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-right {
+            color: #00adef;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Details -->
+    <header class="tie-header">
+        <div class="form-one-tag">Form One</div>
+        <div class="tie-text">Tanzania Institute of Education (TIE)</div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="chapter-header">
+            <div class="header-left">Chapter<br>One</div>
+            <div class="header-right">The concept of the Bible and Bible Knowledge</div>
+        </div>
+
+        <div class="intro-header">Introduction</div>
+
+        <p>The Bible is the word of God to humankind. The Word of God has been granted to people in different times and languages. The Bible has a message for human salvation and sustainability. Salvation is a gift to man through faith as revealed in the Bible. God instructs man through the Bible. Therefore, in this chapter, you will learn about the concept of the Bible and Bible Knowledge, the classification of the books in the Bible, the concept of the book of Genesis, the relationship between Bible Knowledge and other subjects, and the importance of learning Bible Knowledge. The competencies developed will enable you to explain the meaning of the Bible, Bible Knowledge and its importance, such as to know God’s will, solving daily life challenges, maintaining peace with others, being united with God, building the spirit of faithfulness to God and living responsibly in the society and ultimately having an eternal life.</p>
+
+        <h3>Meaning of the Bible</h3>
+        <p>The word ‘Bible’ comes from a Greek word <i>biblion</i>, which means a book. In its plural <i>biblia</i>, which means books. There are several definitions of the Bible, some of them are highlighted as follows: <br>
+        <em>The Bible is a collection of Sacred Writings.</em> It is the Christian scriptures, consisting of the Old and New Testaments. It is a book like no other. The Bible is the Word of God, giving the message to humankind concerning the history of our Salvation. <u>Therefore, the Bible is the word of God through which He is directly speaking to human being and the creation.</u></p>
+
+        <h3>The meaning of Bible Knowledge</h3>
+        <p>Bible Knowledge is a subject that deals with the knowledge about God. It deals with accurate studying, understanding, observing, interpreting and applying biblical facts into daily life.</p>
+
+        <h3>The concept of knowledge from the Bible</h3>
+        <p>According to the book of Genesis, God placed a tree of knowledge of good and evil in the Garden of Eden and commanded Adam and Eve not to eat fruits from the tree. However, they both chose to disobey God (Genesis 3:1-6). Adam and Eve knew intellectually about good and evil because of the commandment of God. Not all knowledge is good (Romans 16:19). Remember that good knowledge is what God wants us to know and believe. In the garden, Eve decided to believe in evil knowledge, which is what Satan wanted her to know and believe. As a Bible student, you are instructed to examine and meditate on the word of God. Satan always tries to trick people (Jeremiah 17:9 & John 10:10).</p>
+        <p>The Bible has so much to say about knowledge, both good and evil. It teaches that creation reveals the knowledge of God (Psalm 19:1-2). Sometimes, human knowledge can cause pride and grief in society. Remember, God’s knowledge comes from fear of the Lord (Proverbs 1:7).</p>
+
+        <h3>Relationship between Bible Knowledge and other subjects</h3>
+        <p>Bible Knowledge relates with many subjects for their direct applications in human life. Bible Knowledge relates somehow with Mathematics, Biology, History, Geography, Civics and languages. Like other subjects, Bible knowledge is concerned with the nature of reality, meaningful life and obedience to God.</p>
+
+        <ol>
+            <li><em>Bible Knowledge and Mathematics</em>
+                <p>Mathematical principles are used in daily life such as in counting people, things and places. Considering Bible Knowledge principles in the Book of Numbers, the Israelites were counted by Moses to get the number of men above 20 years who could go to war (Numbers 1:1-3). Although the Bible does not offer an advanced study of mathematics, yet the Book of Numbers points to the relevance of mathematics in the community.</p>
+            </li>
+            <li><em>Bible Knowledge and Biology</em>
+                <p>Both Bible Knowledge and Biology deal with the origin of life. Although the Bible does not provide a detailed study of Biology, it does however recognise that God is the ultimate source of all life. Reproduction is taken to be God’s command in the Bible, where He instructed everything he created to multiply and be fruitful. Indeed, procreation must be regarded as a process of recreating and subduing the life-giving Earth for the growth of God’s nations (Genesis 1:28).</p>
+            </li>
+            <li><em>Bible Knowledge and History</em>
+                <p>History tells the record of past events or where we came from, where we are, and where we are likely to go. Biblical facts and narratives are explained historically. Both Bible Knowledge and History explain past events in different times and places, as well as the ways in which past events inform the present life.</p>
+            </li>
+            <li><em>Bible Knowledge and Geography</em>
+                <p>Both Bible Knowledge and Geography describe the origin and caring for the universe (Genesis 1). Biblical Geography is the study of Bible lands, and the examination of places and features that are within the boundaries of those lands.</p>
+            </li>
+            <li><em>Bible Knowledge and Civics</em>
+                <p>Civics is the study of the theoretical and practical aspects of citizenship as well as its rights and duties: The duties of citizens to each other as members of a political body and to the government. The principles of the Bible and civics deal with human beings’ life, centered in the laws as guidance in their daily lives. Without laws, human guidance will not be easy. God knew that the Israelites in the wilderness needed laws as guidance to their journey towards the Promised Land (Exodus 20). Civics also teaches civil laws as guidance in the rule of law.</p>
+            </li>
+            <li><em>Bible Knowledge and Languages</em>
+                <p>Language is a means of communication. The Bible uses different languages to communicate the message of salvation to humankind. Hebrew, Aramaic and Greek were the major early biblical languages. Recently, English, Kiswahili, French and other languages, and even dialects have become among the languages of the Bible. Therefore, Bible Knowledge helps to improve language skills.</p>
+            </li>
+        </ol>
+
+        <table class="activity-table">
+            <tr>
+                <th class="blue-bg">Activity 1.1</th>
+                <th class="white-bg" rowspan="2">When you are done with<br>the activity put a tick ( ✓ )</th>
+            </tr>
+            <tr>
+                <td style="border-top: none;">Visit the library and online sources. Then, do the following:</td>
+            </tr>
+            <tr>
+                <td>1. Read the meaning of the Bible.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>2. Explain the concept of Knowledge from the Bible.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>3. Describe the author of the Bible.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>4. Discuss the division of the Bible.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>5. Explain the meaning of Bible Knowledge.</td>
+                <td></td>
+            </tr>
+        </table>
+
+        <h3>Authorship of the Bible</h3>
+        <p>Different people were inspired by the Holy Spirit to write the Bible. This process took about 1,500 years to be completed.</p>
+
+        <h3>The Canon of the Bible</h3>
+        <p>Canonical books comprise a set of an official list of sacred writings accepted by Jews and Christian communities as the revealed word of God. The number of books in the Bible varies depending on traditions. The Catholic Bible has 73 books, in the sense that the Old Testament has 46 books and the New Testament has 27 books. The number of books in the Bible according to Protestant Churches, is 66; with 39 books in the Old Testament and 27 books in the New Testament.</p>
+
+        <h3>Division of the Bible</h3>
+        <p>The Bible is broadly divided into two parts: The Old Testament (OT) and the New Testament (NT).</p>
+
+        <h4>Old Testament</h4>
+        <p>The Old Testament describes the origin of the universe, the roots of evil and the history of salvation through the history of the Israelites. The Old Testament was written before the birth of Jesus Christ (BC).</p>
+        <p>The Old Testament is centered on a few great facts, such as creation of the universe and the fall of man; God's promises to Abraham, the Sinai covenant, the kingdom with kings acting as God’s representatives, God's intervention to his people through the prophets, the exile and the restoration.</p>
+
+        <h4>New Testament</h4>
+        <p>The New Testament tells us about the birth, life, teachings, suffering, death, resurrection and ascension of Jesus Christ, and the birth and spread of the Early Church.</p>
+
+        <h3 style="text-align: center; border: none; text-decoration: underline;">Classification of the books in the Bible</h3>
+        <p><u>Classification of the Old Testament Books</u></p>
+        <table class="classification-table">
+            <tr>
+                <th>The Torah<br>(Pentateuch):</th>
+                <th>Historical Books:</th>
+                <th colspan="2">Prophetic Books:</th>
+            </tr>
+            <tr>
+                <td rowspan="2">
+                    Genesis<br>Exodus<br>Leviticus<br>Numbers<br>Deuteronomy
+                </td>
+                <td rowspan="2">
+                    Joshua<br>Judges<br>1 Samuel<br>2 Samuel<br>1 Kings<br>2 Kings
+                </td>
+                <th>Major Prophets:</th>
+                <th>Minor Prophets:</th>
+            </tr>
+            <tr>
+                <td rowspan="3">
+                    Isaiah<br>Jeremiah<br>Ezekiel<br>Daniel
+                </td>
+                <td rowspan="3">
+                    Hosea<br>Joel<br>Amos<br>Obadiah<br>Jonah<br>Micah<br>Nahum<br>Habakkuk<br>Zephaniah<br>Haggai<br>Zechariah<br>Malachi
+                </td>
+            </tr>
+            <tr>
+                <th>The Writings:</th>
+                <th>Deuterocanonical Books<br>(for Catholic Bible):</th>
+            </tr>
+            <tr>
+                <td>
+                    Psalms<br>Proverbs<br>Job<br>Ezra<br>Nehemiah<br>1 Chronicles<br>2 Chronicles<br>Song of songs<br>Ruth<br>Lamentations<br>Ecclesiastes<br>Esther
+                </td>
+                <td>
+                    Tobit<br>Judith<br>Wisdom of Solomon<br>Sirach<br>Baruch<br>1 Maccabees<br>2 Maccabees
+                </td>
+            </tr>
+        </table>
+
+        <p><u>Classification of books in the New Testament</u></p>
+        <table class="classification-table">
+            <tr>
+                <th>Gospels:</th>
+                <th>Pauline Letters:</th>
+                <th>Universal Letters:</th>
+            </tr>
+            <tr>
+                <td>
+                    Mathew<br>Mark<br>Luke<br>John
+                </td>
+                <td rowspan="3">
+                    Romans<br>1 Corinthians<br>2 Corinthians<br>Galatians<br>Ephesians<br>Philippians<br>Colossians<br>1 Thessalonians<br>2 Thessalonians<br>1 Timothy<br>2 Timothy<br>Titus<br>Philemon<br>Hebrews
+                </td>
+                <td>
+                    James<br>1 Peter<br>2 Peter<br>1, 2 & 3 John<br>Jude
+                </td>
+            </tr>
+            <tr>
+                <th>Historical Book:</th>
+                <th>Prophetic Book:</th>
+            </tr>
+            <tr>
+                <td>The Acts of the Apostles</td>
+                <td>The Book of Revelation</td>
+            </tr>
+        </table>
+
+        <table class="activity-table">
+            <tr>
+                <th class="blue-bg">Activity 1.2</th>
+                <th class="white-bg" rowspan="2">When you are done<br>with the activity put a<br>tick ( ✓ )</th>
+            </tr>
+            <tr>
+                <td style="border-top: none;">Read the Bible, and search the internet, as well as<br>other sources about the Bible. Then, do the following:</td>
+            </tr>
+            <tr>
+                <td>1. Explain the classification of the books in the Old Testament.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>2. Explain the classification of the books in the New Testament.</td>
+                <td></td>
+            </tr>
+        </table>
+
+        <h3>Biblical languages</h3>
+        <p>Language is one of the important medium of communication in society. Several languages were used to write the Holy Bible. The Old Testament was first written in Hebrew and Aramaic. Later, the Old Testament was translated into Greek. The Greek translated version is commonly known as the Septuagint (LXX).</p>
+        <p>The New Testament was written in Greek. Thereafter, the whole Bible was translated into Latin. This Latin version is called Vulgate. From Latin translation, the Bible was translated into other languages.</p>
+
+        <h3>The style of writing in the Bible</h3>
+        <p>The Bible was written in different styles such as narratives, poems, sayings, stories, letters, proverbs, songs, prayers, sermons and prophecies.</p>
+
+        <h3>The purpose of writing the Bible</h3>
+        <p>The Bible was written for different purposes such as warning, teachings, corrections, and insights (2Timony 3:16).</p>
+
+        <h3>Importance of studying Bible Knowledge</h3>
+        <p>We get so many benefits from studying Bible Knowledge. The following are some of them:</p>
+        <ol>
+            <li>The study of Bible knowledge helps the learner to develop critical thinking and improve communication skills.</li>
+            <li>Again, it helps the learner to get the correct understanding of the scriptures. Moreover, it helps us to get knowledge from the Bible and put it into practice in life.</li>
+            <li>Furthermore, the study of Bible knowledge aids us to know our divine origin and destination, and to get insight on how to acquire eternal life.</li>
+            <li>Still the study of Bible knowledge helps us to know God. “And this is eternal life, that they know you the only True God and Jesus Christ whom you sent” (John 17:3).</li>
+            <li>It also supports us to have good relationships with others, to be servant leaders in society and avoid corruption (Exodus 18:21; 1 Samuel 12:3; Hosea 9:9) eventually to be responsible citizens.</li>
+            <li>Last but not the least, the study of Bible knowledge prepares the learner for further biblical studies.</li>
+        </ol>
+
+        <table class="activity-table">
+            <tr>
+                <th class="blue-bg">Activity 1.3</th>
+                <th class="white-bg" rowspan="2">When you are done with the<br>activity put a tick ( ✓ )</th>
+            </tr>
+            <tr>
+                <td style="border-top: none;">Read the Bible and online sources to do the following:</td>
+            </tr>
+            <tr>
+                <td>1. Describe the role of language in the Bible.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>2. Explain the style of writing in the Bible.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>3. Explain the purposes for which the Bible was written.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>4. State the importance of studying Bible Knowledge.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>5. Show the use of the Bible in your daily life.</td>
+                <td></td>
+            </tr>
+        </table>
+
+        <h3>Pentateuch</h3>
+        <p>The first five books of the Pentateuch (Genesis to Deuteronomy) are foundational to all Scripture and rank one of the most important sections of the Bible. As knowledge of the Gospels is essential for understanding the New Testament, equally is the Pentateuch crucial to the Old Testament, and for that matter to the whole Bible.<br>
+        The word Pentateuch comes from the Greek language pentateukhos Penta stands for five. Teukhos stands for scroll (book). Pentateuch contains the Torah (Law). The Torah is the basic teachings of the Jewish faith. The five books of the Pentateuch are: Genesis, Exodus, Leviticus, Numbers and Deuteronomy.</p>
+        
+        <p>In terms of the length, the book of <u>Genesis contains 50 chapters</u>. The book of <u>Exodus contains 40 chapters</u>, the book of <u>Leviticus comprises 27 chapters</u>, while the book of <u>Numbers has 36 chapters</u>, and the book of <u>Deuteronomy is comprised of 34 chapters</u>.<br>
+        We have to understand the messages communicated in these books.</p>
+
+        <ul class="custom-bullet">
+            <li>Genesis is about creation, the fall of man, and the origin of the Israelites.</li>
+            <li>Exodus is about the story of the escape of the Israelites from Egypt, the wandering in the desert, and the covenant at Mount Sinai.</li>
+            <li>Leviticus is about the laws of the Priests of the Levite tribe.</li>
+            <li>Numbers is about an account of the census of the Israelites and the wandering of the Israelites in the desert.</li>
+            <li>Deuteronomy is a code of civil and religious laws and final preparation for entering the Promised Land.</li>
+        </ul>
+
+        <h3>Main events in the Pentateuch</h3>
+        <p>There are four main events in the Pentateuch. These are:</p>
+        <ol>
+            <li>The creation,</li>
+            <li>the formation of biblical Patriarchs,</li>
+            <li>the giving of the Covenant at Sinai,</li>
+            <li>the liberation and guidance from captivity to the Promise Land.</li>
+        </ol>
+
+        <table class="activity-table">
+            <tr>
+                <th class="blue-bg">Activity 1.4</th>
+                <th class="white-bg" rowspan="2">When you are done with the<br>activity put a tick ( ✓ )</th>
+            </tr>
+            <tr>
+                <td style="border-top: none;">Use library and internet sources, then:</td>
+            </tr>
+            <tr>
+                <td>identify the books of Pentateuch in the Bible and their<br>importance.</td>
+                <td></td>
+            </tr>
+        </table>
+
+        <div class="exercise-box">
+            <div class="exercise-header">Exercise 1.1</div>
+            <div class="exercise-content">
+                <ol>
+                    <li>Discuss the message of the Pentateuch.</li>
+                    <li>Describe the main events in the Pentateuch.</li>
+                </ol>
+            </div>
+        </div>
+
+        <h3>The Concept of the Book of Genesis</h3>
+        <p>The word Genesis is a Greek word, which means <strong>‘Origin’</strong> or <strong>‘Birth’</strong> or <strong>‘Beginning’</strong>. Genesis or <strong>Bereshit</strong> in Hebrew, explains the origin of the universe, human race, as well as the origin of sin, suffering and death. It also describes the origin of the Jewish people, and how God intervened to repair the damage caused by sin.</p>
+
+        <table class="activity-table">
+            <tr>
+                <th class="blue-bg">Activity 1.5</th>
+                <th class="white-bg" rowspan="2">When you are done with the<br>activity put a tick ( ✓ )</th>
+            </tr>
+            <tr>
+                <td style="border-top: none;">Use different sources of knowledge and the Bible to:</td>
+            </tr>
+            <tr>
+                <td>Explain the meaning of Genesis.</td>
+                <td></td>
+            </tr>
+        </table>
+
+        <h3>The two main parts of the Book of Genesis</h3>
+        <p>The Book of Genesis is the first book in the Bible. It is divided into two main parts, with chapters 1-11 telling the story of God and the whole world, and chapters 12-50 focusing on the story of God, a man (Abraham) and his family.</p>
+        <p>Genesis 1-11 presents the creation and expansion of the human race while Genesis 12-50 focuses on the Patriarchs who are the ancestors of Israel.</p>
+
+        <div class="exercise-box">
+            <div class="exercise-header">Exercise 1.2</div>
+            <div class="exercise-content">
+                <ol>
+                    <li>Give different definitions of the Bible.</li>
+                    <li>Briefly explain the importance of studying Bible knowledge.</li>
+                    <li>Outline different ways in which the Bible can be used.</li>
+                </ol>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Appealing Footer Design -->
+    <footer class="tie-footer">
+        <div class="footer-decoration">
+            <div class="dot"></div>
+            <div class="dot center"></div>
+            <div class="dot"></div>
+        </div>
+        <div class="footer-left">Student's Book</div>
+        <div class="footer-right">Bible Knowledge</div>
+    </footer>
+
+</body>
+</html>
