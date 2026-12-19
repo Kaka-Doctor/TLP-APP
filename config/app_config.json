@@ -8,9 +8,9 @@
     "appOpen": true,
     "rewarded": true,
     "native": true,
-    "interstitialEvery": 1,
-    "appOpenEvery": 1,
-    "rewardedEvery": 1
+    "interstitialEvery": 15,
+    "appOpenEvery": 15,
+    "rewardedEvery": 10
   },
   "appName": "TEACHER'S LESSON PLAN",
   "shareSubject": "I recommend you this app",
