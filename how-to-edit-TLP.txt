@@ -25,7 +25,7 @@ Done. Everything is implemented, pushed to GitHub, and the new **APK** is built 
 4. On the phone, reopen the app or tap **Info → Refresh Content**. The change appears in seconds.
 - Images: upload to **`https://github.com/Kaka-Doctor/TLP-APP/tree/main/images`**. Use the new name (without extension) in `image`/`bannerImage` in the config, or a full `https://` URL.
 
-## 3. Lesson plan icons now open in the browser (like TIE BOOKS)
+## 3a. Lesson plan icons now open in the browser (like TIE BOOKS)
 - All 5 lesson-plan icons set to `"popup": false`, so they leave the app into Chrome/browser — no more PDF saving problems.
 - Links returned to the previous ones from `online-tie-books-primary.netlify.app/#lessonplans` (all return 200):
 
@@ -40,6 +40,36 @@ Done. Everything is implemented, pushed to GitHub, and the new **APK** is built 
 - Also reverted the links in `all_lesson_plans.html` and README.
 - Verified on the emulator: tapping **Primary English Medium** left the app and opened Chrome at `online-tie-books-primary.netlify.app/...` (same behaviour as TIE BOOKS). Rewarded-ad-every-10th-open logic still runs before the browser opens.
 - TIE BOOKS (`popup:false`), share text (680 chars), ads, native ad and banner are unchanged and present.
+
+3b. Allow / disallow ads from GitHub (tested live)
+In config/app_config.json there is now a top-level ads object (currently all enabled, 15/15/10):
+
+"ads": {
+  "enabled": true,
+  "banner": true,
+  "interstitial": true,
+  "appOpen": true,
+  "rewarded": true,
+  "native": true,
+  "interstitialEvery": 15,
+  "appOpenEvery": 15,
+  "rewardedEvery": 10
+}
+"enabled": false → all ads off (master switch).
+Individual: "banner": false, "native": false, "interstitial": false, "appOpen": false, "rewarded": false → turn off only that format.
+Frequencies: interstitialEvery, appOpenEvery, rewardedEvery (minimum 1; defaults 15 / 15 / 10).
+Steps:
+
+Open https://github.com/Kaka-Doctor/TLP-APP/blob/main/config/app_config.json and tap the pencil (Edit).
+Set "enabled": false (all ads off) or turn off the specific format(s).
+Tap Commit changes.
+In the app: Info → Refresh Content (or reopen the app after a few seconds). Banner/native disappear or reappear right away; full-screen ads follow on the next interaction/launch.
+To allow again, set "enabled": true and the individual keys to true, commit, then refresh.
+Proven on the emulator: committed "enabled": false → refresh → log remote config: ALL ADS DISABLED + banner hidden: disabled by remote config, banner vanished. Then committed "enabled": true with test frequencies → banner returned and interstitial, app-open and rewarded were all shown. Production settings are restored and live on GitHub/Netlify and inside the APK/AAB.
+
+Missing/omitted keys default to allowed (true), so older cached configs keep showing ads.
+
+
 
 ## 4. New APK (built first, as asked)
 
