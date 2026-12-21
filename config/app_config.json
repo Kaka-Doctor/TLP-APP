@@ -172,7 +172,7 @@
       "bannerTitle": "",
       "description": "",
       "columns": 1,
-      "nativeAd": true,
+      "nativeAd": false,
       "items": [
         {
           "title": "PRIMARY - TIE BOOKS",
@@ -198,7 +198,7 @@
       "bannerTitle": "",
       "description": "",
       "columns": 1,
-      "nativeAd": true,
+      "nativeAd": false,
       "nativeAdPosition": "bottom",
       "items": [
         {
@@ -226,7 +226,7 @@
       "bannerTitle": "",
       "description": "",
       "columns": 1,
-      "nativeAd": true,
+      "nativeAd": false,
       "nativeAdPosition": "bottom",
       "items": [
         {
@@ -254,7 +254,7 @@
       "bannerTitle": "",
       "description": "",
       "columns": 1,
-      "nativeAd": true,
+      "nativeAd": false,
       "nativeAdPosition": "bottom",
       "items": [
         {
@@ -358,7 +358,7 @@
       "bannerTitle": "",
       "description": "",
       "columns": 1,
-      "nativeAd": true,
+      "nativeAd": false,
       "nativeAdPosition": "bottom",
       "items": [
         {
