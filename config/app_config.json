@@ -51,7 +51,7 @@
           "subtitle": "English Medium",
           "image": "opt_17955213",
           "action": "url",
-          "url": "https://primary-eng-lesson-plan.netlify.app/?app=pri-eng/",
+          "url": "https://primary-eng-lesson-plan.netlify.app/?app=pri-eng",
           "rewardKey": "lp_primary_eng",
           "popup": false
         },
