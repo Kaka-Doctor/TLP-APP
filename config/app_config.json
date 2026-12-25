@@ -51,7 +51,7 @@
           "subtitle": "English Medium",
           "image": "opt_17955213",
           "action": "url",
-          "url": "https://primary-eng-lesson-plan.netlify.app/?app=pri-eng",
+          "url": "https://online-tie-books-primary.netlify.app/primary-eng-lesson-plan/",
           "rewardKey": "lp_primary_eng",
           "popup": false
         },
@@ -60,7 +60,7 @@
           "subtitle": "Swahili Medium",
           "image": "opt_17955214",
           "action": "url",
-          "url": "https://primary-swa-lesson-plan.netlify.app/?app=pri-swa",
+          "url": "https://online-tie-books-primary.netlify.app/primary-swa-lesson-plan/",
           "rewardKey": "lp_primary_swa",
           "popup": false
         },
@@ -69,7 +69,7 @@
           "subtitle": "New Format (ENG)",
           "image": "opt_17955215",
           "action": "url",
-          "url": "https://secondary-new-eng-lesson-plan.netlify.app/?app=sec-new-eng",
+          "url": "https://online-tie-books-primary.netlify.app/sec-new-eng/",
           "rewardKey": "lp_secondary_new_eng",
           "popup": false
         },
@@ -78,7 +78,7 @@
           "subtitle": "Mtaala Mpya (SWA)",
           "image": "opt_17955216",
           "action": "url",
-          "url": "https://secondary-new-swa-lesson-plan.netlify.app/?app=sec-new-swa",
+          "url": "https://online-tie-books-primary.netlify.app/sec-new-swa/",
           "rewardKey": "lp_secondary_new_swa",
           "popup": false
         },
@@ -87,7 +87,7 @@
           "subtitle": "Old Format",
           "image": "opt_17955217",
           "action": "url",
-          "url": "https://secondary-old-lesson-plan.netlify.app/?app=sec-old",
+          "url": "https://online-tie-books-primary.netlify.app/sec-old-all/",
           "rewardKey": "lp_secondary_old",
           "popup": false
         },
