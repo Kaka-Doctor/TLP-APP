@@ -51,7 +51,7 @@
           "subtitle": "English Medium",
           "image": "opt_17955213",
           "action": "url",
-          "url": "https://online-tie-books-primary.netlify.app/primary-eng-lesson-plan/",
+          "url": "https://online-tie-books-primary.netlify.app/primary-eng-lesson-plan",
           "rewardKey": "lp_primary_eng",
           "popup": false
         },
@@ -60,7 +60,7 @@
           "subtitle": "Swahili Medium",
           "image": "opt_17955214",
           "action": "url",
-          "url": "https://online-tie-books-primary.netlify.app/primary-swa-lesson-plan/",
+          "url": "https://online-tie-books-primary.netlify.app/primary-swa-lesson-plan",
           "rewardKey": "lp_primary_swa",
           "popup": false
         },
