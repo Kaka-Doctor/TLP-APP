@@ -82,3 +82,19 @@ Missing/omitted keys default to allowed (true), so older cached configs keep sho
 - Installed and tested on the emulator (Home, browser launch, remote update + Refresh Content)
 
 ⚠️ **Note:** The existing `E:\APPCREATOR24\TLP-APP\release\Teacher's Lesson Plan v8.aab` is from the **earlier build (9:20 AM)** and does **not** contain today's changes (Google Services, GitHub links, browser-opening lesson plans). I did not rebuild the AAB or touch Play Store — say the word and I'll build a fresh AAB (and bump to versionCode 9 if version 8 is already on Play).
+
+
+## 5. v9 fix (29 Dec 2026) - GitHub edits not showing in the phone app
+
+Cause (both confirmed on GitHub + live URLs):
+1. Lesson-plan links: the app checked Netlify first. Netlify was still serving an old deploy (from 21 Dec, before the link edits), so the app accepted the stale config and never fell through to GitHub raw.
+2. Banner image: images/cardmain_8151324.webp was replaced on GitHub with the SAME filename. The APK always used the bundled image when that filename existed inside the APK, so the replaced GitHub image was never fetched.
+
+What changed in v9 (versionCode 9 / versionName 9):
+- Config fetch order: raw GitHub first (canonical, with cache-busting timestamp), Netlify only as fallback.
+- Images: the GitHub copy now overrides the bundled APK image (same filename included). Bundled/cached image shows instantly, then is revalidated with ETag; Info -> Refresh Content forces an immediate image re-check even when the JSON is unchanged.
+- Both lesson-plan link edits and the replaced banner image are picked up without rebuilding again.
+- Verified on emulator (v8 upgraded to v9): TLP-Config logged "fetched from raw.githubusercontent.com/.../config/app_config.json updated=true"; tapping a lesson-plan card opened https://online-tie-books-primary.netlify.app/sec-new-eng/ (the new GitHub URL); banner cardmain_8151324 loaded from GitHub (53,728 bytes) instead of the old bundled 22,788 bytes; steady-state launch logged updated=false and served images from ETag cache.
+- The five GitHub lesson-plan URLs all return HTTP 200.
+
+Important: install the new APK (Teacher's Lesson Plan v9.apk) on the phone. v8 cannot be fixed remotely because its code checks Netlify first and bundled images first.

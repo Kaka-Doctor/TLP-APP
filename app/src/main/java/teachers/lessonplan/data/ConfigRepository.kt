@@ -14,8 +14,10 @@ import java.net.URL
  * Holds the app's content model.
  *
  * Content is driven by a single JSON file. The copy bundled in assets is
- * always available offline; a newer copy can be fetched from the public
- * GitHub repo (BuildConfig.CONFIG_URL) and is cached locally.
+ * always available offline; a newer copy is fetched from the public GitHub
+ * repo (BuildConfig.CONFIG_URL_GITHUB, the canonical source) and cached
+ * locally. Netlify (BuildConfig.CONFIG_URL) is only a fallback because a
+ * stale Netlify deploy must never hide edits made on GitHub.
  * That lets the owner change the home screen, icons, sections, links and the
  * bottom menu by editing config/app_config.json on GitHub - no rebuild needed.
  */
@@ -113,7 +115,9 @@ object ConfigRepository {
         Thread {
             var result = RESULT_ERROR
             var delivered = false
-            val sources = listOf(BuildConfig.CONFIG_URL, BuildConfig.CONFIG_URL_GITHUB)
+            // GitHub raw first: edits made directly on GitHub are canonical.
+            // Netlify is only a fallback in case raw GitHub is unreachable.
+            val sources = listOf(BuildConfig.CONFIG_URL_GITHUB, BuildConfig.CONFIG_URL)
             for (source in sources) {
                 var connection: HttpURLConnection? = null
                 try {
@@ -158,7 +162,7 @@ object ConfigRepository {
                     } catch (_: Exception) {
                     }
                     Log.w("TLP-Config", "source failed: $source (${e.message})")
-                    // Try the next source (Netlify -> GitHub raw).
+                    // Try the next source (GitHub raw -> Netlify fallback).
                 }
             }
             if (!delivered) {

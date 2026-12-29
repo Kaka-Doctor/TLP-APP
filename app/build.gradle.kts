@@ -19,14 +19,14 @@ android {
         applicationId = "teachers.lessonplan"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "8"
+        versionCode = 9
+        versionName = "9"
 
         // Remote, easy-to-edit content file. The whole android-app folder is
-        // pushed to the GitHub repo Kaka-Doctor/TLP-APP; Netlify serves the
-        // repo root with caching disabled (Netlify redeploys on every push),
-        // so editing config/app_config.json on GitHub publishes it at
-        // CONFIG_URL immediately. The raw GitHub URL is the fallback.
+        // pushed to the GitHub repo Kaka-Doctor/TLP-APP. The raw GitHub URL is
+        // the primary source so edits made on GitHub are always picked up,
+        // even if the Netlify mirror (CONFIG_URL) has not redeployed yet.
+        // Netlify is only a fallback when raw GitHub is unreachable.
         buildConfigField(
             "String",
             "CONFIG_URL",

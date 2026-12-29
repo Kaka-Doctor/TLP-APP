@@ -31,6 +31,7 @@ import com.google.android.material.color.MaterialColors
 import org.json.JSONObject
 import teachers.lessonplan.ads.AdsManager
 import teachers.lessonplan.data.ConfigRepository
+import teachers.lessonplan.data.ImageLoader
 import teachers.lessonplan.databinding.ActivityMainBinding
 import teachers.lessonplan.databinding.ItemBottomNavBinding
 import teachers.lessonplan.databinding.SheetInfoBinding
@@ -121,6 +122,7 @@ class MainActivity : AppCompatActivity() {
             AdsManager.loadBanner(this, binding.bannerContainer)
             ConfigRepository.refreshAsync(applicationContext) { result ->
                 if (result == ConfigRepository.RESULT_UPDATED && !isFinishing && !isDestroyed) {
+                    ImageLoader.invalidate()
                     rebuildContent()
                 }
             }
@@ -649,11 +651,17 @@ class MainActivity : AppCompatActivity() {
                 when (result) {
                     ConfigRepository.RESULT_UPDATED -> {
                         if (dialog.isShowing) dialog.dismiss()
+                        ImageLoader.invalidate()
                         rebuildContent()
                         Toast.makeText(this, R.string.refresh_updated, Toast.LENGTH_SHORT).show()
                     }
-                    ConfigRepository.RESULT_UPTODATE ->
+                    ConfigRepository.RESULT_UPTODATE -> {
+                        // The JSON may be unchanged while an image was replaced
+                        // on GitHub: re-check images and redraw the screen too.
+                        ImageLoader.invalidate()
+                        rebuildContent()
                         Toast.makeText(this, R.string.refresh_uptodate, Toast.LENGTH_SHORT).show()
+                    }
                     ConfigRepository.RESULT_OFFLINE ->
                         Toast.makeText(this, R.string.refresh_offline, Toast.LENGTH_SHORT).show()
                     else ->

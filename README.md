@@ -121,10 +121,13 @@ from `images/` (e.g. `mb_it1306598` → `images/mb_it1306598.webp`) or an
 
 Put images in `images/` at the project root. Supported extensions: `.webp`,
 `.png`, `.jpg`, `.jpeg`. Reference them by name without extension. The images
-present at build time are packed into the APK for offline use. If the app
-meets an image name that is not bundled (for example a new picture you added
-to `images/` on GitHub), it also tries to load it from
-`https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/images/`.
+present at build time are packed into the APK as an offline fallback. The app
+also loads every referenced image from
+`https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/images/` — the
+GitHub copy overrides the bundled image, including when an existing image is
+replaced with the **same filename**. The bundled/cached copy is shown
+immediately, then revalidated in the background (ETag conditional GET) and
+swapped in when it changed. If GitHub is unreachable the bundled image stays.
 You can also give a full `https://` URL as the image reference.
 
 ## Remote content updates (GitHub → app)
@@ -132,18 +135,25 @@ You can also give a full `https://` URL as the image reference.
 The app fetches, in order:
 
 ```
-https://tlp-app.netlify.app/config/app_config.json            (immediate, no-cache)
-https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/config/app_config.json
+https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/config/app_config.json   (primary, canonical GitHub source)
+https://tlp-app.netlify.app/config/app_config.json                                (fallback mirror)
 ```
 
-* The Netlify site is linked to the **GitHub repo `Kaka-Doctor/TLP-APP`**
-  (branch `main`) and redeploys automatically after every push/commit.
+* **GitHub raw is the primary source**, so edits committed directly on GitHub
+  are always picked up. The app appends a cache-busting `?ts=` timestamp, which
+  bypasses raw GitHub's 5-minute CDN cache.
+* Netlify is only used if raw GitHub cannot be reached. Its automatic deploy
+  can lag behind or stop updating, so a stale Netlify copy can never hide
+  GitHub edits in v9+.
 * The bundled copy inside the APK is always used when offline or when both
   remote sources fail.
 * A successfully fetched copy is cached in SharedPreferences and used on the
   next launch.
-* Info → **Refresh Content** forces an immediate check.
-* Logcat tag `TLP-Config` shows which source answered (`fetched from …`).
+* Info → **Refresh Content** forces an immediate config check **and** image
+  revalidation (even when the JSON itself is unchanged, e.g. only an image was
+  replaced on GitHub).
+* Logcat tags `TLP-Config` (`fetched from …`) and `TLP-Image`
+  (`remote image updated: …`) show what came from GitHub.
 
 ### How to change the app from GitHub (no Android Studio needed)
 
@@ -155,18 +165,20 @@ https://raw.githubusercontent.com/Kaka-Doctor/TLP-APP/main/config/app_config.jso
      `"rewardKey": "lp_primary_eng"` and edit its `"url"` value.
    * `"popup": true` opens a link inside the app; `"popup": false` opens it in
      the phone browser.
-3. To add or replace a **picture**, upload it to the `images/` folder (same
-   filename and extension replaces it for a future rebuild; a new filename can
-   be used right away by putting its name in the config).
-4. Reopen the app (or tap Info → Refresh Content) — the app downloads the new
-   `config/app_config.json` automatically.
+3. To add or replace a **picture**, upload it to the `images/` folder. You can
+   keep the same filename and extension (the GitHub copy overrides the bundled
+   image in app v9+), or use a new filename and put its name in the config.
+4. Reopen the app (or tap Info → Refresh Content). The app downloads the new
+   `config/app_config.json` and re-checks images against GitHub automatically.
+   A replaced image can take up to 5 minutes to pass GitHub's raw CDN when the
+   app is only reopened; Info → Refresh Content bypasses that cache immediately.
 
 The repository root is the `android-app` project folder, so the Android
-source code and `config/` + `images/` sit together. Netlify serves the
-repository root and `netlify.toml` disables caching for `/config/*`, so every
-commit on `main` is live in the app as soon as Netlify finishes its automatic
-deploy (usually a few seconds). The raw GitHub URL works too because the
-repository is public.
+source code and `config/` + `images/` sit together. The repository must stay
+**public** so the app can read raw GitHub without a token. Netlify mirrors the
+repository root (with `/config/*` set to no-cache in `netlify.toml`), but it is
+only a fallback in app v9+: Netlify deploys can stall, whereas raw GitHub is
+always current.
 
 ## Allow or block ads from GitHub
 
