@@ -23,6 +23,15 @@
         android:usesCleartextTraffic="false"
         tools:targetApi="36">
 
+        <!-- Both play-services-ads (gma_ad_services_config) and
+             play-services-measurement-api (ga_ad_services_config) declare this
+             Privacy Sandbox property. Keep the AdMob config (it covers
+             attribution + topics). -->
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/gma_ad_services_config"
+            tools:replace="android:resource" />
+
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-1140937653257402~7886453557" />

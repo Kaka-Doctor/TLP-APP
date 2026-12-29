@@ -98,3 +98,20 @@ What changed in v9 (versionCode 9 / versionName 9):
 - The five GitHub lesson-plan URLs all return HTTP 200.
 
 Important: install the new APK (Teacher's Lesson Plan v9.apk) on the phone. v8 cannot be fixed remotely because its code checks Netlify first and bundled images first.
+
+
+## 6. v10 fix (29 Dec 2026) - Firebase was configured but Analytics SDK was missing
+
+Check result:
+- app/google-services.json was valid and matched package teachers.lessonplan / project teacher-s-lesson-plan-f0dfd, and the google-services plugin generated google_app_id/google_api_key strings.
+- BUT the app had NO Firebase SDK dependency (only play-services-ads). The built APK contained no FirebaseInitProvider / Firebase Analytics classes, so nothing was ever sent to Firebase and the Firebase console stayed empty. The Ads SDK even carries the warning: "Found google_app_id in strings.xml but Google Analytics for Firebase is missing."
+- Adding firebase-analytics 22.1.2 initially hit a manifest merger conflict with play-services-ads 23.6.0 over android.adservices.AD_SERVICES_CONFIG; fixed in AndroidManifest.xml with tools:replace="android:resource" keeping @xml/gma_ad_services_config (covers attribution + topics).
+
+What changed in v10 (versionCode 10 / versionName 10):
+- app/build.gradle.kts: implementation("com.google.firebase:firebase-analytics:22.1.2").
+- App.onCreate(): FirebaseAnalytics.getInstance(this) to start collection immediately.
+- AndroidManifest.xml: AD_SERVICES_CONFIG tools:replace fix.
+- Verified on emulator: merged manifest now contains FirebaseInitProvider, AppMeasurementService, FirebaseInitService, ComponentDiscoveryService; logcat FA/FA-SVC shows "App measurement initialized", first_open / session_start / screen_view / ad_impression events and "Network upload successful ... code 204" for teachers.lessonplan.
+- Firebase console: data appears in DebugView immediately, or in the normal Analytics dashboard within 24 hours. To see live events on a test phone run: adb shell setprop debug.firebase.analytics.app teachers.lessonplan (reset with .none.).
+- Release signing SHA-1 (for Firebase project settings if ever needed): DC:24:B1:3E:89:4F:27:32:35:16:80:0C:D8:B7:3C:3D:B7:FA:59:C9
+- New APK/AAB: release/Teacher's Lesson Plan v10.apk / .aab (also includes all v9 GitHub-config and image fixes).

@@ -6,12 +6,13 @@ Native Android (Kotlin + Views + Material 3) twin of the AppCreator24 app
 | Item | Value |
 | --- | --- |
 | Package | `teachers.lessonplan` |
-| Version code / name | `8` / `8` |
+| Version code / name | `10` / `10` |
 | Min / target SDK | 24 / 36 |
-| Ads | Google AdMob only (`play-services-ads:23.6.0`) |
+| Ads | Google AdMob (`play-services-ads:23.6.0`) |
 | Default theme | **Sky** (the bluish colour of the original bottom menu) |
 | Content source | `config/app_config.json` + `images/` |
-| Google services | `app/google-services.json` (Firebase / Google Services plugin `4.4.4`) |
+| Google services | `app/google-services.json` (project `teacher-s-lesson-plan-f0dfd`), Google Services plugin `4.4.4` |
+| Firebase | Firebase Analytics (`com.google.firebase:firebase-analytics:22.1.2`), initialized in `App.onCreate()` |
 
 ## Build
 
@@ -30,6 +31,38 @@ the Google Services Gradle plugin during the build.
 During every build the Gradle task `syncContent` copies `config/` and
 `images/` from the project root into the APK assets, so the bundled offline
 content always matches the repository.
+
+## Firebase Analytics
+
+`app/google-services.json` belongs to Firebase project `teacher-s-lesson-plan-f0dfd` and its
+Android app package is `teachers.lessonplan`. **Since v10** the app includes the actual Firebase
+Analytics SDK:
+
+```kotlin
+implementation("com.google.firebase:firebase-analytics:22.1.2")
+```
+
+and `App.onCreate()` calls `FirebaseAnalytics.getInstance(this)`. This dependency is what makes
+the app send data to Firebase; `google-services.json` + the `com.google.gms.google-services`
+Gradle plugin alone only generate resource IDs (`google_app_id`, `google_api_key`, ...) and do
+**not** send anything — that is why v8/v9 showed no data in the Firebase console (the Ads SDK even
+warns "Found google_app_id ... but Google Analytics for Firebase is missing").
+
+The manifest keeps AdMob's `@xml/gma_ad_services_config` for
+`android.adservices.AD_SERVICES_CONFIG` with `tools:replace="android:resource"`, resolving the
+merger conflict between `play-services-ads` and `play-services-measurement-api`.
+
+Automatic events collected: `first_open`, `session_start`, `user_engagement`, `screen_view`,
+`ad_impression`, etc. In the Firebase console → Analytics → DebugView you can watch them live:
+
+```powershell
+adb shell setprop debug.firebase.analytics.app teachers.lessonplan   # enable DebugView for this app
+adb shell setprop debug.firebase.analytics.app .none.                # disable again
+```
+
+Normal (non-debug) data reaches the Firebase dashboard within 24 hours. The release signing
+certificate SHA-1 is `DC:24:B1:3E:89:4F:27:32:35:16:80:0C:D8:B7:3C:3D:B7:FA:59:C9` (add it to
+the Firebase Android app if a future feature such as Google Sign-In or Dynamic Links needs it).
 
 ## Changing the app content (no code changes)
 

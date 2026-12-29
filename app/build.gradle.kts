@@ -19,8 +19,8 @@ android {
         applicationId = "teachers.lessonplan"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "9"
+        versionCode = 10
+        versionName = "10"
 
         // Remote, easy-to-edit content file. The whole android-app folder is
         // pushed to the GitHub repo Kaka-Doctor/TLP-APP. The raw GitHub URL is
@@ -132,4 +132,10 @@ dependencies {
     implementation("androidx.browser:browser:1.8.0")
 
     implementation("com.google.android.gms:play-services-ads:23.6.0")
+
+    // Firebase Analytics: required so the app's Firebase project actually
+    // receives Analytics data (google-services.json + the Gradle plugin alone
+    // only generate resource IDs; without this SDK nothing is sent and the
+    // Firebase console stays empty).
+    implementation("com.google.firebase:firebase-analytics:22.1.2")
 }
